@@ -1,0 +1,5 @@
+[
+  {"id": 1, "stopName": "Central Bus Stand", "route": "Route A", "passengers": 18, "capacity": 60},
+  {"id": 2, "stopName": "Market Junction", "route": "Route B", "passengers": 42, "capacity": 60},
+  {"id": 3, "stopName": "College Road", "route": "Route C", "passengers": 75, "capacity": 80}
+]
