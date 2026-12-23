@@ -1,5 +1,4 @@
-
-name: HTML Structure Validation
+name: Add HTML Structure Validation
 
 on:
   push:
@@ -16,12 +15,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check HTML entry file
+      - name: Check HTML entry file exists
         run: test -s index.html
 
-      - name: Check HTML document structure
+      - name: Check basic HTML document structure
         run: |
           grep -Eiq '<!doctype html' index.html
           grep -Eiq '<html' index.html
           grep -Eiq '<head' index.html
           grep -Eiq '<body' index.html
+

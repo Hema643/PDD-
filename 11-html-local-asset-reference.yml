@@ -1,0 +1,22 @@
+name: Verify Website CSS and JS Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  asset-check:
+    name: Check local CSS and JS references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify local stylesheet and script references
+        run: |
+          grep -Eqi 'href=["'"'][^"'"']*style\.css' index.html
+          grep -Eqi 'src=["'"'][^"'"']*script\.js' index.html
+

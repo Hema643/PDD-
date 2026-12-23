@@ -1,0 +1,25 @@
+name: Add Project Folder Structure Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  layout-check:
+    name: Check project folders
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check expected project structure
+        run: |
+          test -d .github/workflows
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "Website and GitHub Actions structure found"
+

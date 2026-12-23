@@ -1,0 +1,38 @@
+name: Add GitHub Workflow Configuration Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  workflow-yaml:
+    name: Validate workflow YAML syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install YAML parser
+        run: pip install pyyaml
+
+      - name: Parse workflow YAML files
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+          paths=list(Path(".github/workflows").glob("*.yml")) + list(Path(".github/workflows").glob("*.yaml"))
+          if not paths:
+              raise SystemExit("No workflow YAML files found")
+          for p in paths:
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+              print(f"Valid YAML: {p}")
+          PY
+

@@ -1,0 +1,28 @@
+name: Add Project Documentation Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docs-presence:
+    name: Check required documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check README and project report
+        run: |
+          test -s README.md
+          echo "README.md exists and is not empty"
+          if [ -f PROJECT_REPORT.md ]; then
+            test -s PROJECT_REPORT.md
+            echo "PROJECT_REPORT.md exists and is not empty"
+          else
+            echo "PROJECT_REPORT.md not present; optional check skipped"
+          fi
+

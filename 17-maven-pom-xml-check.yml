@@ -1,0 +1,35 @@
+name: Validate Maven Project Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pom-xml:
+    name: Validate Maven project descriptors
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse Maven pom.xml files
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          paths=list(Path(".").rglob("pom.xml"))
+          if not paths:
+              raise SystemExit("No Maven pom.xml files found")
+          for p in paths:
+              ET.parse(p)
+              print(f"Valid Maven XML: {p}")
+          PY
+

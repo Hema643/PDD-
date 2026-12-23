@@ -1,0 +1,41 @@
+name: Add Selenium and Appium Build Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  java-build:
+    name: Compile Selenium and Appium projects
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build available Maven projects
+        run: |
+          found=0
+          for folder in selenium-tests appium-tests; do
+            if [ -f "$folder/pom.xml" ]; then
+              found=1
+              echo "Building $folder"
+              (cd "$folder" && mvn --batch-mode -DskipTests package)
+            else
+              echo "$folder/pom.xml not found; skipped"
+            fi
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No Maven test projects found; check repository folder names."
+            exit 1
+          fi
+

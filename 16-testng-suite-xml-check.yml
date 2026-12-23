@@ -1,0 +1,35 @@
+name: Add TestNG Suite Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testng-xml:
+    name: Validate TestNG suite XML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse TestNG suite XML files
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          paths=[p for p in Path(".").rglob("testng.xml") if "target" not in p.parts]
+          if not paths:
+              raise SystemExit("No testng.xml files found")
+          for p in paths:
+              ET.parse(p)
+              print(f"Valid XML: {p}")
+          PY
+

@@ -1,0 +1,26 @@
+name: Check Git Merge Conflicts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  conflict-check:
+    name: Detect unresolved merge markers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan text files for conflict markers
+        run: |
+          if git grep -n -I -E '^(<<<<<<< |=======|>>>>>>> )' -- '*.html' '*.css' '*.js' '*.java' '*.md' '*.yml' '*.yaml'; then
+            echo "Unresolved merge markers found"
+            exit 1
+          else
+            echo "No merge conflict markers found"
+          fi
+

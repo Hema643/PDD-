@@ -1,0 +1,26 @@
+name: Fix Source Code Formatting
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  whitespace-check:
+    name: Check trailing whitespace
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check tracked text files
+        run: |
+          if git grep -n -I -E '[[:blank:]]+$' -- '*.html' '*.css' '*.js' '*.java' '*.md' '*.yml' '*.yaml'; then
+            echo "Trailing whitespace found"
+            exit 1
+          else
+            echo "No trailing whitespace found"
+          fi
+

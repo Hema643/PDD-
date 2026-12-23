@@ -1,0 +1,37 @@
+name: Verify Automation Test Source Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  java-source:
+    name: Check Java test source files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Java test sources exist
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          roots=[Path("selenium-tests/src/test/java"), Path("appium-tests/src/test/java")]
+          for root in roots:
+              if root.exists():
+                  files=list(root.rglob("*.java"))
+                  print(f"{root}: {len(files)} Java file(s)")
+              else:
+                  print(f"{root}: folder not present (skipped)")
+          if not any(p.exists() for p in roots):
+              raise SystemExit("No Selenium or Appium Java test source folder found")
+          PY
+
