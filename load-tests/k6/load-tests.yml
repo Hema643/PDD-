@@ -1,0 +1,45 @@
+
+name: Load Testing - Bus Crowd Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    name: k6 Website Load Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start website server
+        run: |
+          python3 -m http.server 5500 \
+            --bind 0.0.0.0 > website.log 2>&1 &
+          sleep 5
+          curl -f http://127.0.0.1:5500/index.html
+
+      - name: Run k6 load test
+        run: |
+          docker run --rm \
+            --network host \
+            -v "$PWD:/work" \
+            -w /work \
+            grafana/k6:latest run \
+            /work/load-tests/k6/bus-crowd-load-test.js \
+            --summary-export=/work/load-tests/k6/summary.json
+
+      - name: Upload load test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-load-test-report
+          path: |
+            load-tests/k6/summary.json
+            website.log
+          if-no-files-found: ignore
