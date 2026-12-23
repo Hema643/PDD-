@@ -1,0 +1,30 @@
+
+name: CSS Stylesheet Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  css-check:
+    name: Validate stylesheet
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check stylesheet
+        run: test -s style.css
+
+      - name: Check CSS braces
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          css = Path("style.css").read_text(encoding="utf-8")
+          if css.count("{") != css.count("}"):
+              raise SystemExit("CSS braces are unbalanced")
+          print("CSS brace count is balanced")
+          PY
