@@ -1,0 +1,28 @@
+
+name: Project Documentation Presence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docs-presence:
+    name: Check project documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check README and project report
+        run: |
+          test -s README.md
+          echo "README.md exists"
+
+          if [ -f PROJECT_REPORT.md ]; then
+            test -s PROJECT_REPORT.md
+            echo "Project report exists"
+          else
+            echo "Project report is optional"
+          fi
