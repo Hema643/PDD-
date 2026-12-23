@@ -1,0 +1,27 @@
+
+name: HTML Structure Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  html-check:
+    name: Validate project HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML entry file
+        run: test -s index.html
+
+      - name: Check HTML document structure
+        run: |
+          grep -Eiq '<!doctype html' index.html
+          grep -Eiq '<html' index.html
+          grep -Eiq '<head' index.html
+          grep -Eiq '<body' index.html
