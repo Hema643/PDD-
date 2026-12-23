@@ -1,0 +1,42 @@
+
+name: Selenium - Bus Stop Crowd Level Indicator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  selenium-tests:
+    name: Selenium Web Functional Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Check Selenium project
+        run: test -f selenium-tests/pom.xml
+
+      - name: Execute Selenium TestNG tests
+        working-directory: selenium-tests
+        run: mvn --batch-mode clean test
+
+      - name: Upload Selenium test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-reports
+          path: |
+            selenium-tests/target/surefire-reports/
+            selenium-tests/screenshots/
+          if-no-files-found: warn
