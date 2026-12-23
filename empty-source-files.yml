@@ -1,0 +1,42 @@
+
+name: Empty Source File Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  empty-check:
+    name: Check source files are not empty
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find empty source files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          extensions = {
+              ".html", ".css", ".js", ".java",
+              ".yml", ".yaml", ".md"
+          }
+          ignored = {".git", "target", "node_modules"}
+          empty = []
+
+          for p in Path(".").rglob("*"):
+              if (p.is_file()
+                  and p.suffix.lower() in extensions
+                  and not any(x in ignored for x in p.parts)):
+                  if p.stat().st_size == 0:
+                      empty.append(str(p))
+
+          if empty:
+              print("\n".join(empty))
+              raise SystemExit("Empty files found")
+
+          print("No empty source files found")
+          PY
