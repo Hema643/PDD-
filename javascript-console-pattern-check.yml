@@ -1,0 +1,26 @@
+
+name: JavaScript Debug Statement Review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  debug-review:
+    name: Review debug statements
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report debug statements
+        run: |
+          if git grep -n -I -E \
+            'console\.(log|debug)\(' -- '*.js'
+          then
+            echo "Review the debug statements listed above"
+          else
+            echo "No debug statements found"
+          fi
