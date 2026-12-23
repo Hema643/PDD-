@@ -1,0 +1,41 @@
+
+name: JSON Data Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  json-check:
+    name: Validate JSON data files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          paths = list(Path(".").rglob("*.json"))
+          paths = [
+              p for p in paths
+              if not any(x in p.parts for x in
+                         ("node_modules", "target", ".git"))
+          ]
+
+          for path in paths:
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"Valid JSON: {path}")
+
+          print(f"Validated {len(paths)} JSON files")
+          PY
