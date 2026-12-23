@@ -1,0 +1,301 @@
+﻿Test Case ID,Module,Test Case Title,Preconditions,Test Steps,Expected Result,Priority,Test Type,Execution Status
+BTC-001,Dashboard,Open dashboard,Application is deployed and reachable,Open the project URL,Dashboard loads without a browser error,High,Functional,Not Run
+BTC-002,Dashboard,Load page over HTTPS,HTTPS is configured,Open the HTTPS project URL,Page loads securely without a certificate warning,High,Functional,Not Run
+BTC-003,Dashboard,Refresh dashboard,Dashboard is open,Refresh the browser,Dashboard reloads and shows current saved data,High,Functional,Not Run
+BTC-004,Dashboard,Open dashboard in new tab,Application URL is known,Open URL in a new browser tab,Dashboard opens in the new tab,Low,Functional,Not Run
+BTC-005,Dashboard,Check page title,Dashboard is open,Inspect the browser tab title,Title identifies the Bus Stop Crowd Level Indicator,Low,Functional,Not Run
+BTC-006,Dashboard,Check main heading,Dashboard is open,Inspect the main page heading,Project heading is visible and readable,Low,Functional,Not Run
+BTC-007,Dashboard,Check navigation links,Dashboard is open,Activate each navigation link,Each link opens or scrolls to its intended section,Medium,Functional,Not Run
+BTC-008,Dashboard,Check dashboard cards,At least one stop record exists,View dashboard summary cards,Relevant total and occupancy cards are displayed,High,Functional,Not Run
+BTC-009,Dashboard,Check empty dashboard,No stop records are stored,Open dashboard with empty data,Empty state is shown and no invalid totals appear,High,Functional,Not Run
+BTC-010,Dashboard,Check dashboard with one stop,One valid stop is stored,Open dashboard,Summary reflects the single stop,High,Functional,Not Run
+BTC-011,Dashboard,Check dashboard with many stops,Multiple valid stops are stored,Open dashboard,Summary includes all stored stops,High,Functional,Not Run
+BTC-012,Dashboard,Check zero passengers,A stop has zero passengers,View dashboard summary,Zero passengers are displayed correctly,Medium,Functional,Not Run
+BTC-013,Dashboard,Check full capacity,A stop has passengers equal to capacity,View dashboard summary,Occupancy is shown as 100%,High,Functional,Not Run
+BTC-014,Dashboard,Check fractional occupancy,A stop has a non-integer occupancy percentage,View dashboard summary,Percentage is rounded consistently,Medium,Functional,Not Run
+BTC-015,Dashboard,Check total passenger count,Several stops have known passenger counts,Compare dashboard total with source records,Displayed total equals the sum of passenger counts,High,Functional,Not Run
+BTC-016,Dashboard,Check total capacity,Several stops have known capacities,Compare dashboard capacity with source records,Displayed capacity equals the sum of capacities,High,Functional,Not Run
+BTC-017,Dashboard,Check overall occupancy,At least one valid stop exists,Compare overall occupancy with total passengers divided by total capacity,Overall occupancy uses aggregate passengers and capacity,High,Functional,Not Run
+BTC-018,Dashboard,Check dashboard after adding stop,Admin can add stops,Add a valid stop and return to dashboard,Dashboard totals update to include the new stop,High,Functional,Not Run
+BTC-019,Dashboard,Check dashboard after editing stop,A stop exists and admin can edit it,Change its passenger count and view dashboard,Dashboard reflects the edited count,High,Functional,Not Run
+BTC-020,Dashboard,Check dashboard after deleting stop,A stop exists and admin can delete it,Delete the stop and view dashboard,Dashboard excludes the deleted stop,High,Functional,Not Run
+BTC-021,Dashboard,Check dashboard after browser back,Dashboard navigation has occurred,Use browser Back then Forward,Dashboard remains usable and data is consistent,Low,Functional,Not Run
+BTC-022,Dashboard,Check dashboard keyboard access,Dashboard is open,Navigate visible controls using Tab and Enter,Interactive controls can be reached and activated by keyboard,Medium,Functional,Not Run
+BTC-023,Dashboard,Check dashboard at narrow width,Dashboard is open,Set viewport to a narrow mobile width,Cards and content fit without unintended horizontal overflow,Medium,Functional,Not Run
+BTC-024,Dashboard,Check dashboard at tablet width,Dashboard is open,Set viewport to tablet dimensions,Layout adapts and remains readable,Low,Functional,Not Run
+BTC-025,Dashboard,Check dashboard at desktop width,Dashboard is open,Set viewport to desktop dimensions,Layout uses available space without overlap,Low,Functional,Not Run
+BTC-026,Dashboard,Check dashboard with long stop name,A valid long stop name is stored,View dashboard stop summary,Long name wraps or truncates without breaking layout,Low,Functional,Not Run
+BTC-027,Dashboard,Check dashboard with special characters,A stop name includes permitted punctuation,View dashboard,Text displays safely and correctly,Medium,Functional,Not Run
+BTC-028,Dashboard,Check dashboard after storage cleared,Browser storage can be cleared,Clear site storage and reload,Application shows a safe empty/default state,High,Functional,Not Run
+BTC-029,Dashboard,Check dashboard with malformed stored data,Storage contains invalid JSON,Reload the dashboard,Application handles invalid data without crashing,High,Functional,Not Run
+BTC-030,Dashboard,Check dashboard console errors,Dashboard is open,Inspect browser developer console,No uncaught application errors occur during normal load,Medium,Functional,Not Run
+BTC-031,Stop Management,Add stop with valid details,Admin form is available,"Enter a unique stop name, route, passenger count and capacity",A new stop is saved and displayed,High,Functional,Not Run
+BTC-032,Stop Management,Add stop with minimum valid values,Admin form is available,"Enter a name, route, zero passengers and positive capacity",Stop is saved with zero occupancy,Medium,Functional,Not Run
+BTC-033,Stop Management,Add stop with passengers at capacity,Admin form is available,Enter passenger count equal to capacity,Stop is saved and crowd level is High,Medium,Functional,Not Run
+BTC-034,Stop Management,Add stop with passenger count below capacity,Admin form is available,Enter valid passengers lower than capacity,Stop is saved with calculated occupancy,Medium,Functional,Not Run
+BTC-035,Stop Management,Add stop with leading/trailing spaces,Admin form is available,Enter stop and route names with surrounding spaces,Values are trimmed or consistently normalized,Medium,Functional,Not Run
+BTC-036,Stop Management,Add stop with mixed-case route,Admin form is available,Enter a route name with mixed capitalization,Route is stored and searchable consistently,Medium,Functional,Not Run
+BTC-037,Stop Management,Add stop with hyphenated name,Admin form is available,Enter a stop name containing a hyphen,Name is accepted and displayed correctly,Medium,Functional,Not Run
+BTC-038,Stop Management,Add stop with apostrophe,Admin form is available,Enter a stop name containing an apostrophe,Name is displayed as text without breaking the page,Medium,Functional,Not Run
+BTC-039,Stop Management,Add stop with ampersand,Admin form is available,Enter a stop name containing an ampersand,Name is displayed correctly,Medium,Functional,Not Run
+BTC-040,Stop Management,Add stop with Unicode characters,Admin form is available,Enter a supported Unicode stop name,Name is stored and displayed correctly,Medium,Functional,Not Run
+BTC-041,Stop Management,Reject blank stop name,Admin form is available,Leave stop name empty and submit,Validation prevents saving and explains the required field,High,Functional,Not Run
+BTC-042,Stop Management,Reject whitespace-only stop name,Admin form is available,Enter only spaces as stop name,Validation prevents saving,High,Functional,Not Run
+BTC-043,Stop Management,Reject blank route,Admin form is available,Leave route empty and submit,Validation prevents saving and explains the required field,High,Functional,Not Run
+BTC-044,Stop Management,Reject whitespace-only route,Admin form is available,Enter only spaces as route,Validation prevents saving,High,Functional,Not Run
+BTC-045,Stop Management,Reject negative passengers,Admin form is available,Enter a negative passenger count,Validation prevents saving,High,Functional,Not Run
+BTC-046,Stop Management,Reject decimal passengers,Admin form is available,Enter a fractional passenger count,Validation prevents saving if whole passengers are required,High,Functional,Not Run
+BTC-047,Stop Management,Reject alphabetic passengers,Admin form is available,Enter letters in passenger count,Validation prevents saving and shows a useful message,High,Functional,Not Run
+BTC-048,Stop Management,Reject negative capacity,Admin form is available,Enter a negative capacity,Validation prevents saving,High,Functional,Not Run
+BTC-049,Stop Management,Reject zero capacity,Admin form is available,Enter capacity as zero,Validation prevents division by zero and prevents saving,High,Functional,Not Run
+BTC-050,Stop Management,Reject decimal capacity,Admin form is available,Enter fractional capacity,Validation prevents saving if capacity must be whole number,High,Functional,Not Run
+BTC-051,Stop Management,Reject alphabetic capacity,Admin form is available,Enter letters in capacity,Validation prevents saving,High,Functional,Not Run
+BTC-052,Stop Management,Reject passengers above capacity,Admin form is available,Enter passengers greater than capacity,Validation prevents saving,High,Functional,Not Run
+BTC-053,Stop Management,Edit stop name,Admin form is available,Change an existing stop name and save,Updated name is displayed,Medium,Functional,Not Run
+BTC-054,Stop Management,Edit route,Admin form is available,Change an existing stop route and save,Updated route is displayed and searchable,Medium,Functional,Not Run
+BTC-055,Stop Management,Edit passenger count,Admin form is available,Change passenger count and save,Occupancy and crowd level recalculate,Medium,Functional,Not Run
+BTC-056,Stop Management,Edit capacity,Admin form is available,Change capacity while keeping passengers valid,Occupancy and crowd level recalculate,Medium,Functional,Not Run
+BTC-057,Stop Management,Edit stop to full capacity,Admin form is available,Set passengers equal to capacity,Occupancy becomes 100%,Medium,Functional,Not Run
+BTC-058,Stop Management,Edit stop to zero passengers,Admin form is available,Set passenger count to zero,Occupancy becomes 0% and crowd level Low,Medium,Functional,Not Run
+BTC-059,Stop Management,Cancel edit,Admin form is available,Open edit form and cancel without saving,Original record remains unchanged,Medium,Functional,Not Run
+BTC-060,Stop Management,Delete existing stop,Admin form is available,Delete a selected stop and confirm,Selected stop is removed,High,Functional,Not Run
+BTC-061,Stop Management,Cancel delete,Admin form is available,Choose delete then cancel confirmation,Stop remains in the list,High,Functional,Not Run
+BTC-062,Stop Management,Delete one among many,Admin form is available,Delete one stop when multiple stops exist,Only selected stop is removed,High,Functional,Not Run
+BTC-063,Stop Management,Prevent duplicate stop ID,Admin form is available,Attempt to add a record with an existing ID,Duplicate ID is rejected or safely handled,Medium,Functional,Not Run
+BTC-064,Stop Management,Handle missing stop during edit,Admin form is available,Attempt to edit an unknown stop ID,Application reports not found without crashing,Medium,Functional,Not Run
+BTC-065,Stop Management,Handle missing stop during delete,Admin form is available,Attempt to delete an unknown stop ID,No unrelated record is removed,High,Functional,Not Run
+BTC-066,Stop Management,Preserve ID during edit,Admin form is available,Edit a record's other fields,Original record identifier remains unchanged,Medium,Functional,Not Run
+BTC-067,Stop Management,Add two stops with same name different routes,Admin form is available,Add same name for two distinct routes,System follows documented duplicate policy,Medium,Functional,Not Run
+BTC-068,Stop Management,Add duplicate name and route,Admin form is available,Add an identical stop record twice,System prevents duplicates or clearly follows documented policy,Medium,Functional,Not Run
+BTC-069,Stop Management,Submit form by Enter,Admin form is available,Fill valid form and press Enter,Form submits once without duplicate records,Medium,Functional,Not Run
+BTC-070,Stop Management,Double-click Add button,Admin form is available,Rapidly activate Add twice,Only intended number of records is created,Medium,Functional,Not Run
+BTC-071,Stop Management,Check validation message clears,Admin form is available,Trigger validation then correct the input,Obsolete validation message clears,Medium,Functional,Not Run
+BTC-072,Stop Management,Check form reset after successful add,Admin form is available,Add a valid stop,Form resets or provides clear completion state,Medium,Functional,Not Run
+BTC-073,Stop Management,Check form values after validation failure,Admin form is available,Submit invalid form,User-entered valid fields are retained,Medium,Functional,Not Run
+BTC-074,Stop Management,Check maximum reasonable name length,Admin form is available,Enter a name at configured maximum length,Input is handled without layout or storage corruption,Medium,Functional,Not Run
+BTC-075,Stop Management,Check very long name,Admin form is available,Enter a name beyond configured maximum length,Input is rejected or safely constrained,Medium,Functional,Not Run
+BTC-076,Crowd Calculation,Calculate 0 percent occupancy,Crowd calculation module is available,0 passengers and capacity 60,Occupancy equals 0% and level is Low,High,Functional,Not Run
+BTC-077,Crowd Calculation,Calculate 1 percent occupancy,Crowd calculation module is available,1 passenger and capacity 100,Occupancy equals 1% and level is Low,High,Functional,Not Run
+BTC-078,Crowd Calculation,Calculate 30 percent occupancy,Crowd calculation module is available,18 passengers and capacity 60,Occupancy equals 30% and level is Low,High,Functional,Not Run
+BTC-079,Crowd Calculation,Calculate 40 percent boundary,Crowd calculation module is available,40 passengers and capacity 100,Occupancy equals 40% and level is Low,High,Functional,Not Run
+BTC-080,Crowd Calculation,Calculate just above 40 percent,Crowd calculation module is available,41 passengers and capacity 100,Occupancy equals 41% and level is Medium,High,Functional,Not Run
+BTC-081,Crowd Calculation,Calculate 50 percent occupancy,Crowd calculation module is available,30 passengers and capacity 60,Occupancy equals 50% and level is Medium,High,Functional,Not Run
+BTC-082,Crowd Calculation,Calculate 70 percent boundary,Crowd calculation module is available,42 passengers and capacity 60,Occupancy equals 70% and level is Medium,High,Functional,Not Run
+BTC-083,Crowd Calculation,Calculate just above 70 percent,Crowd calculation module is available,71 passengers and capacity 100,Occupancy equals 71% and level is High,High,Functional,Not Run
+BTC-084,Crowd Calculation,Calculate 75 percent occupancy,Crowd calculation module is available,60 passengers and capacity 80,Occupancy equals 75% and level is High,High,Functional,Not Run
+BTC-085,Crowd Calculation,Calculate 93.75 percent occupancy,Crowd calculation module is available,75 passengers and capacity 80,Occupancy equals 93.75% and level is High,High,Functional,Not Run
+BTC-086,Crowd Calculation,Calculate 100 percent occupancy,Crowd calculation module is available,60 passengers and capacity 60,Occupancy equals 100% and level is High,High,Functional,Not Run
+BTC-087,Crowd Calculation,Calculate 1 of 3 occupancy,Crowd calculation module is available,1 passenger and capacity 3,Percentage is approximately 33.33% and level is Low,High,Functional,Not Run
+BTC-088,Crowd Calculation,Calculate 2 of 3 occupancy,Crowd calculation module is available,2 passengers and capacity 3,Percentage is approximately 66.67% and level is Medium,High,Functional,Not Run
+BTC-089,Crowd Calculation,Calculate 3 of 3 occupancy,Crowd calculation module is available,3 passengers and capacity 3,Percentage is 100% and level is High,High,Functional,Not Run
+BTC-090,Crowd Calculation,Check small capacity,Crowd calculation module is available,1 passenger and capacity 2,Occupancy is 50% and level is Medium,High,Functional,Not Run
+BTC-091,Crowd Calculation,Check large capacity,Crowd calculation module is available,500 passengers and capacity 1000,Occupancy is 50% and level is Medium,High,Functional,Not Run
+BTC-092,Crowd Calculation,Reject zero capacity calculation,Crowd calculation module is available,0 passengers and capacity 0,No Infinity or NaN is displayed,High,Functional,Not Run
+BTC-093,Crowd Calculation,Reject negative capacity calculation,Crowd calculation module is available,10 passengers and capacity -10,Invalid capacity is handled,High,Functional,Not Run
+BTC-094,Crowd Calculation,Reject negative passenger calculation,Crowd calculation module is available,-1 passenger and capacity 60,Invalid passenger count is handled,High,Functional,Not Run
+BTC-095,Crowd Calculation,Reject passengers over capacity,Crowd calculation module is available,61 passengers and capacity 60,Invalid record is rejected,High,Functional,Not Run
+BTC-096,Crowd Calculation,Check rounding to one decimal,Crowd calculation module is available,1 passenger and capacity 6,Displayed percentage follows configured rounding,High,Functional,Not Run
+BTC-097,Crowd Calculation,Check rounding near boundary below 40,Crowd calculation module is available,399 passengers and capacity 1000,Underlying classification remains Low,High,Functional,Not Run
+BTC-098,Crowd Calculation,Check rounding near boundary above 40,Crowd calculation module is available,401 passengers and capacity 1000,Underlying classification is Medium,High,Functional,Not Run
+BTC-099,Crowd Calculation,Check rounding near boundary below 70,Crowd calculation module is available,699 passengers and capacity 1000,Underlying classification remains Medium,High,Functional,Not Run
+BTC-100,Crowd Calculation,Check rounding near boundary above 70,Crowd calculation module is available,701 passengers and capacity 1000,Underlying classification is High,High,Functional,Not Run
+BTC-101,Crowd Calculation,Recalculate after passenger update,Crowd calculation module is available,Change passenger count on a saved stop,Occupancy and level update immediately or after save,High,Functional,Not Run
+BTC-102,Crowd Calculation,Recalculate after capacity update,Crowd calculation module is available,Change capacity on a saved stop,Occupancy and level update using new capacity,High,Functional,Not Run
+BTC-103,Crowd Calculation,Check Low badge text,Crowd calculation module is available,Use a stop with 40% occupancy,Low label is shown,High,Functional,Not Run
+BTC-104,Crowd Calculation,Check Medium badge text,Crowd calculation module is available,Use a stop with 70% occupancy,Medium label is shown,High,Functional,Not Run
+BTC-105,Crowd Calculation,Check High badge text,Crowd calculation module is available,Use a stop with occupancy above 70%,High label is shown,High,Functional,Not Run
+BTC-106,Crowd Calculation,Check crowd color mapping,Crowd calculation module is available,Create one stop for each crowd level,Each level uses its intended distinct visual style,High,Functional,Not Run
+BTC-107,Crowd Calculation,Check text accompanies color,Crowd calculation module is available,View crowd-level indicators,"Level is identifiable by text, not color alone",High,Functional,Not Run
+BTC-108,Crowd Calculation,Check classification consistency,Crowd calculation module is available,"Compare list, dashboard and detail view for same stop",All views show the same crowd level,High,Functional,Not Run
+BTC-109,Crowd Calculation,Check multiple stops classification,Crowd calculation module is available,Store stops in all three levels,Each stop is classified independently,High,Functional,Not Run
+BTC-110,Crowd Calculation,Check capacity changes across threshold,Crowd calculation module is available,Edit capacity so occupancy crosses 40% threshold,Level changes to the correct category,High,Functional,Not Run
+BTC-111,Crowd Calculation,Check passenger changes across threshold,Crowd calculation module is available,Edit passenger count so occupancy crosses 70% threshold,Level changes to High,High,Functional,Not Run
+BTC-112,Crowd Calculation,Check empty record crowd state,Crowd calculation module is available,Load a record with missing capacity,"Application shows validation/unknown state, not false Low",High,Functional,Not Run
+BTC-113,Crowd Calculation,Check numeric strings,Crowd calculation module is available,Load valid numeric strings from form or JSON,Values are parsed consistently or rejected clearly,High,Functional,Not Run
+BTC-114,Crowd Calculation,Check invalid numeric text,Crowd calculation module is available,Load non-numeric passenger data,Invalid value is handled without NaN display,High,Functional,Not Run
+BTC-115,Crowd Calculation,Check threshold configuration,Crowd calculation module is available,Review configured threshold values,App uses 40% and 70% boundaries consistently,High,Functional,Not Run
+BTC-116,Route Finder and Filters,Search existing route,Route finder is available,At least one stop exists for Route A,Search Route A,Medium,Functional,Not Run
+BTC-117,Route Finder and Filters,Search unknown route,Route finder is available,Route Z does not exist,Search Route Z,Medium,Functional,Not Run
+BTC-118,Route Finder and Filters,Search blank route,Route finder is available,Route search field is empty,Submit search,Medium,Functional,Not Run
+BTC-119,Route Finder and Filters,Search route with surrounding spaces,Route finder is available,A stop exists for Route A,Search with spaces around Route A,Medium,Functional,Not Run
+BTC-120,Route Finder and Filters,Search route case-insensitively,Route finder is available,A stop exists for Route A,Search route a,Medium,Functional,Not Run
+BTC-121,Route Finder and Filters,Search route with hyphen,Route finder is available,A stop exists on Route-A,Search Route-A,Medium,Functional,Not Run
+BTC-122,Route Finder and Filters,Search route with digits,Route finder is available,A stop exists on Route 12,Search Route 12,Medium,Functional,Not Run
+BTC-123,Route Finder and Filters,Search route with special characters,Route finder is available,A route includes permitted punctuation,Search exact route,Medium,Functional,Not Run
+BTC-124,Route Finder and Filters,Search route with Unicode,Route finder is available,A route contains supported Unicode characters,Search exact route,Medium,Functional,Not Run
+BTC-125,Route Finder and Filters,Filter Low crowd,Route finder is available,"Stops exist in Low, Medium and High levels",Select Low filter,Medium,Functional,Not Run
+BTC-126,Route Finder and Filters,Filter Medium crowd,Route finder is available,Stops exist in all levels,Select Medium filter,Medium,Functional,Not Run
+BTC-127,Route Finder and Filters,Filter High crowd,Route finder is available,Stops exist in all levels,Select High filter,Medium,Functional,Not Run
+BTC-128,Route Finder and Filters,Clear crowd filter,Route finder is available,A crowd filter is active,Select All or clear filter,Medium,Functional,Not Run
+BTC-129,Route Finder and Filters,Combine route and crowd filter,Route finder is available,Several routes and levels exist,Select route and Low crowd filter,Medium,Functional,Not Run
+BTC-130,Route Finder and Filters,Change route filter repeatedly,Route finder is available,Several routes exist,Search multiple routes one after another,Medium,Functional,Not Run
+BTC-131,Route Finder and Filters,Change crowd filter repeatedly,Route finder is available,Several crowd levels exist,Switch between levels,Medium,Functional,Not Run
+BTC-132,Route Finder and Filters,Search after adding stop,Route finder is available,Admin can add stops,Add stop then search its route,Medium,Functional,Not Run
+BTC-133,Route Finder and Filters,Search after editing route,Route finder is available,A stop route can be edited,Edit route and search new route,Medium,Functional,Not Run
+BTC-134,Route Finder and Filters,Search after deleting stop,Route finder is available,A stop can be deleted,Delete stop then search its route,Medium,Functional,Not Run
+BTC-135,Route Finder and Filters,Search with no data,Route finder is available,No stops are stored,Run route search,Medium,Functional,Not Run
+BTC-136,Route Finder and Filters,Search partial route name,Route finder is available,Partial matching behavior is defined,Enter part of a route name,Medium,Functional,Not Run
+BTC-137,Route Finder and Filters,Search with leading zeros,Route finder is available,Route name contains digits with leading zero,Search exact route text,Medium,Functional,Not Run
+BTC-138,Route Finder and Filters,Search very long route,Route finder is available,A long route name is stored,Search the full route name,Medium,Functional,Not Run
+BTC-139,Route Finder and Filters,Search repeated route names,Route finder is available,Multiple stops share one route,Search that route,Medium,Functional,Not Run
+BTC-140,Route Finder and Filters,Search with duplicate records,Route finder is available,Duplicate policy is defined,Search route containing duplicates,Medium,Functional,Not Run
+BTC-141,Route Finder and Filters,Sort route results by name,Route finder is available,Sorting is supported,Apply name sort,Medium,Functional,Not Run
+BTC-142,Route Finder and Filters,Sort route results by occupancy,Route finder is available,Sorting is supported,Apply occupancy sort,Medium,Functional,Not Run
+BTC-143,Route Finder and Filters,Check route result count,Route finder is available,Known number of stops exist for route,Search route and count results,Medium,Functional,Not Run
+BTC-144,Route Finder and Filters,Check no-results message,Route finder is available,Search term has no match,Submit search,Medium,Functional,Not Run
+BTC-145,Route Finder and Filters,Check route search keyboard use,Route finder is available,Route search field is visible,"Focus, type and submit using keyboard",Medium,Functional,Not Run
+BTC-146,Route Finder and Filters,Check route search on mobile,Route finder is available,Mobile viewport is active,Search for a route,Medium,Functional,Not Run
+BTC-147,Route Finder and Filters,Check route search special input,Route finder is available,Search field accepts user text,Enter markup-like text,Medium,Functional,Not Run
+BTC-148,Route Finder and Filters,Check route search after refresh,Route finder is available,Stops are persisted,Refresh and search saved route,Medium,Functional,Not Run
+BTC-149,Route Finder and Filters,Check route search with whitespace-only input,Route finder is available,Search field is available,Enter spaces and submit,Medium,Functional,Not Run
+BTC-150,Route Finder and Filters,Check route filter reset,Route finder is available,Several filters are applied,Use reset/clear filters,Medium,Functional,Not Run
+BTC-151,Persistence and Local Storage,Save stop to local storage,Browser storage is available unless stated otherwise,Browser storage is enabled,Add a valid stop,Medium,Functional,Not Run
+BTC-152,Persistence and Local Storage,Load stops from local storage,Browser storage is available unless stated otherwise,Valid stop data exists in storage,Reload the application,Medium,Functional,Not Run
+BTC-153,Persistence and Local Storage,Persist passenger update,Browser storage is available unless stated otherwise,A stop exists,Change passenger count and refresh,Medium,Functional,Not Run
+BTC-154,Persistence and Local Storage,Persist capacity update,Browser storage is available unless stated otherwise,A stop exists,Change capacity and refresh,Medium,Functional,Not Run
+BTC-155,Persistence and Local Storage,Persist stop deletion,Browser storage is available unless stated otherwise,A stop exists,Delete stop and refresh,Medium,Functional,Not Run
+BTC-156,Persistence and Local Storage,Persist multiple stops,Browser storage is available unless stated otherwise,Several stops can be added,Add multiple records and refresh,Medium,Functional,Not Run
+BTC-157,Persistence and Local Storage,Handle empty storage,Browser storage is available unless stated otherwise,Storage key is absent,Load application,Medium,Functional,Not Run
+BTC-158,Persistence and Local Storage,Handle malformed JSON,Browser storage is available unless stated otherwise,Storage key contains malformed JSON,Load application,High,Functional,Not Run
+BTC-159,Persistence and Local Storage,Handle null stored value,Browser storage is available unless stated otherwise,Storage key contains null,Load application,Medium,Functional,Not Run
+BTC-160,Persistence and Local Storage,Handle wrong storage type,Browser storage is available unless stated otherwise,Storage contains an object instead of expected array,Load application,Medium,Functional,Not Run
+BTC-161,Persistence and Local Storage,Handle missing stop fields,Browser storage is available unless stated otherwise,Stored record lacks required fields,Load application,Medium,Functional,Not Run
+BTC-162,Persistence and Local Storage,Handle invalid passenger value in storage,Browser storage is available unless stated otherwise,Stored passenger value is non-numeric,Load application,Medium,Functional,Not Run
+BTC-163,Persistence and Local Storage,Handle invalid capacity in storage,Browser storage is available unless stated otherwise,Stored capacity is zero or negative,Load application,Medium,Functional,Not Run
+BTC-164,Persistence and Local Storage,Handle storage unavailable,Browser storage is available unless stated otherwise,Browser storage access is blocked,Open and use application,High,Functional,Not Run
+BTC-165,Persistence and Local Storage,Handle storage quota error,Browser storage is available unless stated otherwise,Storage quota is exceeded,Attempt to save a large dataset,High,Functional,Not Run
+BTC-166,Persistence and Local Storage,Check data after browser restart,Browser storage is available unless stated otherwise,Data has been saved,Close and reopen browser,Medium,Functional,Not Run
+BTC-167,Persistence and Local Storage,Check separate browser profile,Browser storage is available unless stated otherwise,Data exists in another browser profile,Open application in a different profile,Medium,Functional,Not Run
+BTC-168,Persistence and Local Storage,Check separate origin isolation,Browser storage is available unless stated otherwise,Data exists on one origin,Open app on a different origin,Medium,Functional,Not Run
+BTC-169,Persistence and Local Storage,Check storage key configuration,Browser storage is available unless stated otherwise,Application configuration is loaded,Inspect configured key usage,Medium,Functional,Not Run
+BTC-170,Persistence and Local Storage,Check repeated save,Browser storage is available unless stated otherwise,A stop exists,Save unchanged data repeatedly,Medium,Functional,Not Run
+BTC-171,Persistence and Local Storage,Check concurrent tabs update,Browser storage is available unless stated otherwise,App is open in two tabs,Edit data in one tab then refresh the other,Medium,Functional,Not Run
+BTC-172,Persistence and Local Storage,Check storage event handling,Browser storage is available unless stated otherwise,Two tabs are open,Change storage in one tab,Medium,Functional,Not Run
+BTC-173,Persistence and Local Storage,Check import of empty array,Browser storage is available unless stated otherwise,Storage contains an empty array,Load application,Medium,Functional,Not Run
+BTC-174,Persistence and Local Storage,Check import of large dataset,Browser storage is available unless stated otherwise,Storage contains many valid records,Load application,Medium,Functional,Not Run
+BTC-175,Persistence and Local Storage,Check export data if supported,Browser storage is available unless stated otherwise,Export feature is available,Export stop records,Medium,Functional,Not Run
+BTC-176,Persistence and Local Storage,Check import data if supported,Browser storage is available unless stated otherwise,Import feature is available,Import a valid dataset,Medium,Functional,Not Run
+BTC-177,Persistence and Local Storage,Reject invalid import if supported,Browser storage is available unless stated otherwise,Import feature is available,Import malformed or invalid dataset,Medium,Functional,Not Run
+BTC-178,Persistence and Local Storage,Check data format version if supported,Browser storage is available unless stated otherwise,Versioned data format is implemented,Load older version data,Medium,Functional,Not Run
+BTC-179,Persistence and Local Storage,Check storage clear action if supported,Browser storage is available unless stated otherwise,Clear-data feature is available,Activate clear data and confirm,Medium,Functional,Not Run
+BTC-180,Persistence and Local Storage,Cancel storage clear if supported,Browser storage is available unless stated otherwise,Clear-data confirmation is shown,Cancel the action,Medium,Functional,Not Run
+BTC-181,Persistence and Local Storage,Check refresh during unsaved edit,Browser storage is available unless stated otherwise,Edit form contains unsaved changes,Refresh page,Medium,Functional,Not Run
+BTC-182,Persistence and Local Storage,Check persistence of Unicode text,Browser storage is available unless stated otherwise,Stop name contains Unicode,Save and refresh,Medium,Functional,Not Run
+BTC-183,Persistence and Local Storage,Check persistence of punctuation,Browser storage is available unless stated otherwise,Stop name contains punctuation,Save and refresh,Medium,Functional,Not Run
+BTC-184,Persistence and Local Storage,Check persistence after route rename,Browser storage is available unless stated otherwise,A stop route is edited,Refresh the page,Medium,Functional,Not Run
+BTC-185,Persistence and Local Storage,Check storage data integrity,Browser storage is available unless stated otherwise,Several records exist,Compare UI records with stored JSON,Medium,Functional,Not Run
+BTC-186,UI and Accessibility,Check form labels,Application page is available,Form is visible,Inspect labels for each input,Low,Usability/Accessibility,Not Run
+BTC-187,UI and Accessibility,Check required field indication,Application page is available,Form is visible,Inspect required fields,Low,Usability/Accessibility,Not Run
+BTC-188,UI and Accessibility,Check error message association,Application page is available,Validation error is triggered,Inspect the invalid field and message,Low,Usability/Accessibility,Not Run
+BTC-189,UI and Accessibility,Check focus visibility,Application page is available,Keyboard navigation is available,Tab through controls,Low,Usability/Accessibility,Not Run
+BTC-190,UI and Accessibility,Check logical tab order,Application page is available,Dashboard is open,Tab through page controls,Low,Usability/Accessibility,Not Run
+BTC-191,UI and Accessibility,Check button accessible name,Application page is available,Interactive buttons are visible,Inspect button names,Low,Usability/Accessibility,Not Run
+BTC-192,UI and Accessibility,Check image alternative text,Application page is available,Page contains meaningful images,Inspect image alt text,Low,Usability/Accessibility,Not Run
+BTC-193,UI and Accessibility,Check color contrast,Application page is available,Dashboard is displayed,Evaluate text and control contrast,Low,Usability/Accessibility,Not Run
+BTC-194,UI and Accessibility,Check text zoom,Application page is available,Dashboard is open,Zoom browser to 200%,Low,Usability/Accessibility,Not Run
+BTC-195,UI and Accessibility,Check mobile portrait layout,Application page is available,Mobile viewport is active,View dashboard in portrait orientation,Low,Usability/Accessibility,Not Run
+BTC-196,UI and Accessibility,Check mobile landscape layout,Application page is available,Mobile viewport is active,Rotate to landscape,Low,Usability/Accessibility,Not Run
+BTC-197,UI and Accessibility,Check tablet portrait layout,Application page is available,Tablet viewport is active,View dashboard in portrait,Low,Usability/Accessibility,Not Run
+BTC-198,UI and Accessibility,Check tablet landscape layout,Application page is available,Tablet viewport is active,View dashboard in landscape,Low,Usability/Accessibility,Not Run
+BTC-199,UI and Accessibility,Check desktop small viewport,Application page is available,Desktop browser is open,Resize to a small desktop width,Low,Usability/Accessibility,Not Run
+BTC-200,UI and Accessibility,Check desktop wide viewport,Application page is available,Desktop browser is open,Resize to a wide viewport,Low,Usability/Accessibility,Not Run
+BTC-201,UI and Accessibility,Check long table content,Application page is available,Long stop and route names exist,View stop table,Low,Usability/Accessibility,Not Run
+BTC-202,UI and Accessibility,Check empty table message,Application page is available,No stops exist,View stop list,Low,Usability/Accessibility,Not Run
+BTC-203,UI and Accessibility,Check loading indicator,Application page is available,A loading state is implemented,Trigger data loading,Low,Usability/Accessibility,Not Run
+BTC-204,UI and Accessibility,Check success feedback,Application page is available,A valid stop is added,Save the stop,Low,Usability/Accessibility,Not Run
+BTC-205,UI and Accessibility,Check error feedback,Application page is available,Submit invalid data,Observe validation feedback,Low,Usability/Accessibility,Not Run
+BTC-206,UI and Accessibility,Check modal keyboard operation,Application page is available,A modal is implemented,"Open, navigate and close using keyboard",Low,Usability/Accessibility,Not Run
+BTC-207,UI and Accessibility,Check modal focus management,Application page is available,A modal is implemented,Open modal and inspect focus,Low,Usability/Accessibility,Not Run
+BTC-208,UI and Accessibility,Check touch target size,Application page is available,Mobile viewport is active,Use visible controls by touch,Low,Usability/Accessibility,Not Run
+BTC-209,UI and Accessibility,Check no horizontal page overflow,Application page is available,Responsive viewport is active,Inspect page width,Low,Usability/Accessibility,Not Run
+BTC-210,UI and Accessibility,Check font fallback,Application page is available,Page is open,Inspect text using supported system fonts,Low,Usability/Accessibility,Not Run
+BTC-211,UI and Accessibility,Check reduced motion preference,Application page is available,Reduced-motion setting is enabled,Open and interact with page,Low,Usability/Accessibility,Not Run
+BTC-212,UI and Accessibility,Check browser back navigation,Application page is available,User navigated between app sections,Press browser Back,Low,Usability/Accessibility,Not Run
+BTC-213,UI and Accessibility,Check browser forward navigation,Application page is available,Browser Back was used,Press browser Forward,Low,Usability/Accessibility,Not Run
+BTC-214,UI and Accessibility,Check page with JavaScript disabled,Application page is available,Browser allows JavaScript to be disabled,Disable JavaScript and load page,Low,Usability/Accessibility,Not Run
+BTC-215,UI and Accessibility,Check print layout if supported,Application page is available,Print stylesheet or print support exists,Open print preview,Low,Usability/Accessibility,Not Run
+BTC-216,"Security, Reliability and Compatibility",Treat stop name as text,Test environment is available; optional features apply only if implemented,Stop form is available,Enter a script-like string as stop name,Medium,Security/Compatibility,Not Run
+BTC-217,"Security, Reliability and Compatibility",Treat route as text,Test environment is available; optional features apply only if implemented,Route search is available,Enter markup-like content in route field,Medium,Security/Compatibility,Not Run
+BTC-218,"Security, Reliability and Compatibility",Prevent stored script execution,Test environment is available; optional features apply only if implemented,Storage can be edited for test,Load a record containing script-like text,High,Security/Compatibility,Not Run
+BTC-219,"Security, Reliability and Compatibility",Validate numeric input client side,Test environment is available; optional features apply only if implemented,Stop form is available,Enter invalid numeric values,Medium,Security/Compatibility,Not Run
+BTC-220,"Security, Reliability and Compatibility",Validate data before rendering,Test environment is available; optional features apply only if implemented,Stored records can be controlled,Load malformed records,High,Security/Compatibility,Not Run
+BTC-221,"Security, Reliability and Compatibility",Check no secrets in repository,Test environment is available; optional features apply only if implemented,Repository is available,Review committed source and config files,High,Security/Compatibility,Not Run
+BTC-222,"Security, Reliability and Compatibility",Check dependency versions,Test environment is available; optional features apply only if implemented,Project dependency files exist,Review dependency declarations,Medium,Security/Compatibility,Not Run
+BTC-223,"Security, Reliability and Compatibility",Check external script loading,Test environment is available; optional features apply only if implemented,Application uses external scripts,Load page with network inspection,High,Security/Compatibility,Not Run
+BTC-224,"Security, Reliability and Compatibility",Check failed external resource,Test environment is available; optional features apply only if implemented,Application uses external resources,Block one non-critical resource,Medium,Security/Compatibility,Not Run
+BTC-225,"Security, Reliability and Compatibility",Check offline behavior,Test environment is available; optional features apply only if implemented,Offline behavior is defined,Disconnect network after page load,Medium,Security/Compatibility,Not Run
+BTC-226,"Security, Reliability and Compatibility",Check repeated rapid clicks,Test environment is available; optional features apply only if implemented,Action button is visible,Click repeatedly in quick succession,Medium,Security/Compatibility,Not Run
+BTC-227,"Security, Reliability and Compatibility",Check large passenger value,Test environment is available; optional features apply only if implemented,Form is available,Enter a very large passenger number,Medium,Security/Compatibility,Not Run
+BTC-228,"Security, Reliability and Compatibility",Check extremely large capacity,Test environment is available; optional features apply only if implemented,Form is available,Enter an extremely large capacity,Medium,Security/Compatibility,Not Run
+BTC-229,"Security, Reliability and Compatibility",Check malformed URL query,Test environment is available; optional features apply only if implemented,App reads query parameters if supported,Open URL with malformed query values,Medium,Security/Compatibility,Not Run
+BTC-230,"Security, Reliability and Compatibility",Check direct access to admin section,Test environment is available; optional features apply only if implemented,Admin section exists,Open admin route/section directly,Medium,Security/Compatibility,Not Run
+BTC-231,"Security, Reliability and Compatibility",Check unauthorized admin actions,Test environment is available; optional features apply only if implemented,Authentication/authorization exists,Attempt admin action without permission,High,Security/Compatibility,Not Run
+BTC-232,"Security, Reliability and Compatibility",Check session timeout,Test environment is available; optional features apply only if implemented,Session handling exists,Wait until configured timeout,Medium,Security/Compatibility,Not Run
+BTC-233,"Security, Reliability and Compatibility",Check logout,Test environment is available; optional features apply only if implemented,Login feature exists,Log out from admin,Medium,Security/Compatibility,Not Run
+BTC-234,"Security, Reliability and Compatibility",Check browser compatibility Chrome,Test environment is available; optional features apply only if implemented,Chrome is available,Open and test core functions,Medium,Security/Compatibility,Not Run
+BTC-235,"Security, Reliability and Compatibility",Check browser compatibility Firefox,Test environment is available; optional features apply only if implemented,Firefox is available,Open and test core functions,Medium,Security/Compatibility,Not Run
+BTC-236,"Security, Reliability and Compatibility",Check browser compatibility Edge,Test environment is available; optional features apply only if implemented,Edge is available,Open and test core functions,Medium,Security/Compatibility,Not Run
+BTC-237,"Security, Reliability and Compatibility",Check browser compatibility Safari,Test environment is available; optional features apply only if implemented,Safari is available,Open and test core functions,Medium,Security/Compatibility,Not Run
+BTC-238,"Security, Reliability and Compatibility",Check latest Android browser,Test environment is available; optional features apply only if implemented,Android browser is available,Open app and test core functions,Medium,Security/Compatibility,Not Run
+BTC-239,"Security, Reliability and Compatibility",Check iOS browser,Test environment is available; optional features apply only if implemented,iOS browser is available,Open app and test core functions,Medium,Security/Compatibility,Not Run
+BTC-240,"Security, Reliability and Compatibility",Check page load performance,Test environment is available; optional features apply only if implemented,Application is deployed in test environment,Measure page load time,Medium,Security/Compatibility,Not Run
+BTC-241,"Security, Reliability and Compatibility",Check response to many records,Test environment is available; optional features apply only if implemented,Large test dataset is prepared,Load and browse many stops,Medium,Security/Compatibility,Not Run
+BTC-242,"Security, Reliability and Compatibility",Check repeated add/edit/delete cycle,Test environment is available; optional features apply only if implemented,Admin functions are available,"Repeat add, edit and delete operations",Medium,Security/Compatibility,Not Run
+BTC-243,"Security, Reliability and Compatibility",Check error does not corrupt saved data,Test environment is available; optional features apply only if implemented,Saved valid records exist,Trigger an invalid operation,High,Security/Compatibility,Not Run
+BTC-244,"Security, Reliability and Compatibility",Check refresh during route search,Test environment is available; optional features apply only if implemented,Route search is active,Refresh the page,Medium,Security/Compatibility,Not Run
+BTC-245,"Security, Reliability and Compatibility",Check browser console warnings,Test environment is available; optional features apply only if implemented,Application is open,Inspect console during normal use,Medium,Security/Compatibility,Not Run
+BTC-246,"Security, Reliability and Compatibility",Check missing CSS file,Test environment is available; optional features apply only if implemented,Test copy can be run with stylesheet unavailable,Temporarily block CSS request,Medium,Security/Compatibility,Not Run
+BTC-247,"Security, Reliability and Compatibility",Check missing JavaScript file,Test environment is available; optional features apply only if implemented,Test copy can be run with script unavailable,Temporarily block script request,High,Security/Compatibility,Not Run
+BTC-248,"Security, Reliability and Compatibility",Check invalid JSON sample file,Test environment is available; optional features apply only if implemented,Data import/sample loader is used,Provide malformed JSON,Medium,Security/Compatibility,Not Run
+BTC-249,"Security, Reliability and Compatibility",Check repeated reload stability,Test environment is available; optional features apply only if implemented,Application is available,Reload page several times,Medium,Security/Compatibility,Not Run
+BTC-250,"Security, Reliability and Compatibility",Check data backup if supported,Test environment is available; optional features apply only if implemented,Backup feature exists,Create and restore a backup,High,Security/Compatibility,Not Run
+BTC-251,Integration and Helper Modules,Add stop then filter by crowd,Relevant project module is available,Add a valid stop with known occupancy and select its crowd filter,New stop appears in matching crowd filter,Medium,Integration,Not Run
+BTC-252,Integration and Helper Modules,Add stop then route-search,Relevant project module is available,Add a stop on a new route and search that route,New stop appears in route results,Medium,Integration,Not Run
+BTC-253,Integration and Helper Modules,Edit passenger count then verify dashboard and list,Relevant project module is available,Edit passengers and compare both views,Both views show matching occupancy and crowd level,Medium,Integration,Not Run
+BTC-254,Integration and Helper Modules,Edit capacity then verify dashboard and list,Relevant project module is available,Edit capacity and compare both views,Both views show matching recalculated values,Medium,Integration,Not Run
+BTC-255,Integration and Helper Modules,Delete stop then verify dashboard and filter,Relevant project module is available,Delete a stop and inspect dashboard and filtered list,Deleted stop is absent from all views,Medium,Integration,Not Run
+BTC-256,Integration and Helper Modules,Refresh after filter selection,Relevant project module is available,Apply a filter then refresh,Filter reset or persistence follows documented behavior,Medium,Integration,Not Run
+BTC-257,Integration and Helper Modules,Add stop with route matching existing stop,Relevant project module is available,Add another stop to an existing route,Both stops appear when that route is searched,Medium,Integration,Not Run
+BTC-258,Integration and Helper Modules,Add stop at 40 percent boundary,Relevant project module is available,Add 40 passengers with capacity 100,New stop is classified Low,Medium,Integration,Not Run
+BTC-259,Integration and Helper Modules,Add stop at 70 percent boundary,Relevant project module is available,Add 70 passengers with capacity 100,New stop is classified Medium,Medium,Integration,Not Run
+BTC-260,Integration and Helper Modules,Add stop at 71 percent boundary,Relevant project module is available,Add 71 passengers with capacity 100,New stop is classified High,Medium,Integration,Not Run
+BTC-261,Integration and Helper Modules,Change Low to Medium by passenger update,Relevant project module is available,Change occupancy from 40% to 41%,Crowd category changes from Low to Medium,Medium,Integration,Not Run
+BTC-262,Integration and Helper Modules,Change Medium to High by passenger update,Relevant project module is available,Change occupancy from 70% to 71%,Crowd category changes from Medium to High,Medium,Integration,Not Run
+BTC-263,Integration and Helper Modules,Change High to Low by capacity update,Relevant project module is available,Increase capacity so occupancy becomes 40% or less,Crowd category changes to Low,Medium,Integration,Not Run
+BTC-264,Integration and Helper Modules,Route filter with no crowd filter,Relevant project module is available,Select a route only,All crowd levels on that route are shown,Medium,Integration,Not Run
+BTC-265,Integration and Helper Modules,Crowd filter with no route filter,Relevant project module is available,Select a crowd level only,All routes with that crowd level are shown,Medium,Integration,Not Run
+BTC-266,Integration and Helper Modules,Reset filters after no results,Relevant project module is available,Apply filters that return no records then reset,All records return,Medium,Integration,Not Run
+BTC-267,Integration and Helper Modules,Summary with mixed crowd levels,Relevant project module is available,"Create one Low, one Medium and one High stop",Summary counts each level correctly,Medium,Integration,Not Run
+BTC-268,Integration and Helper Modules,Summary with all Low stops,Relevant project module is available,Create only Low stops,Low count equals total and other counts are zero,Medium,Integration,Not Run
+BTC-269,Integration and Helper Modules,Summary with all Medium stops,Relevant project module is available,Create only Medium stops,Medium count equals total and other counts are zero,Medium,Integration,Not Run
+BTC-270,Integration and Helper Modules,Summary with all High stops,Relevant project module is available,Create only High stops,High count equals total and other counts are zero,Medium,Integration,Not Run
+BTC-271,Integration and Helper Modules,Summary with zero capacity record,Relevant project module is available,Provide invalid zero-capacity record in test data,Invalid record is excluded or handled without division by zero,Medium,Integration,Not Run
+BTC-272,Integration and Helper Modules,Summary with empty array,Relevant project module is available,Pass an empty stop list to summary helper,All counts and totals are zero,Medium,Integration,Not Run
+BTC-273,Integration and Helper Modules,Summary with missing passenger field,Relevant project module is available,Pass a record missing passenger count,Helper handles missing value according to validation policy,Medium,Integration,Not Run
+BTC-274,Integration and Helper Modules,Summary with missing capacity field,Relevant project module is available,Pass a record missing capacity,Helper does not produce invalid overall occupancy,Medium,Integration,Not Run
+BTC-275,Integration and Helper Modules,Route finder with empty stop array,Relevant project module is available,Search route against empty list,Returns an empty result,Medium,Integration,Not Run
+BTC-276,Integration and Helper Modules,Route finder with null route name,Relevant project module is available,Pass null route name to helper,Returns empty result or validation response,Medium,Integration,Not Run
+BTC-277,Integration and Helper Modules,Route finder with null stop collection,Relevant project module is available,Pass null collection to helper,Handles invalid collection safely,Medium,Integration,Not Run
+BTC-278,Integration and Helper Modules,Stop service add valid record,Relevant project module is available,Call service add with unique ID and valid data,Record is added and returned,Medium,Integration,Not Run
+BTC-279,Integration and Helper Modules,Stop service rejects duplicate ID,Relevant project module is available,Add two records with same ID,Second record is rejected,Medium,Integration,Not Run
+BTC-280,Integration and Helper Modules,Stop service update existing record,Relevant project module is available,Update an existing stop ID,Only requested record is updated,Medium,Integration,Not Run
+BTC-281,Integration and Helper Modules,Stop service update unknown record,Relevant project module is available,Update an unknown stop ID,Not-found error is returned,Medium,Integration,Not Run
+BTC-282,Integration and Helper Modules,Stop service delete existing record,Relevant project module is available,Delete an existing stop ID,Delete returns true and record is removed,Medium,Integration,Not Run
+BTC-283,Integration and Helper Modules,Stop service delete unknown record,Relevant project module is available,Delete an unknown stop ID,Delete returns false and other records remain,Medium,Integration,Not Run
+BTC-284,Integration and Helper Modules,Stop service route lookup,Relevant project module is available,Create multiple stops on different routes,Only matching route records are returned,Medium,Integration,Not Run
+BTC-285,Integration and Helper Modules,Number format occupancy valid input,Relevant project module is available,Format a valid passenger/capacity pair,Percentage string is returned,Medium,Integration,Not Run
+BTC-286,Integration and Helper Modules,Number format occupancy invalid capacity,Relevant project module is available,Format with zero capacity,N/A or documented invalid result is returned,Medium,Integration,Not Run
+BTC-287,Integration and Helper Modules,Number format count valid input,Relevant project module is available,Format a valid integer count,Count is formatted using expected locale,Medium,Integration,Not Run
+BTC-288,Integration and Helper Modules,Number format count invalid input,Relevant project module is available,Format non-numeric input,Safe default is returned,Medium,Integration,Not Run
+BTC-289,Integration and Helper Modules,Input sanitizer trims text,Relevant project module is available,Pass text with surrounding whitespace,Whitespace is trimmed,Medium,Integration,Not Run
+BTC-290,Integration and Helper Modules,Input sanitizer removes angle brackets,Relevant project module is available,Pass text containing angle brackets,Angle brackets are removed by helper,Medium,Integration,Not Run
+BTC-291,Integration and Helper Modules,Input sanitizer enforces max length,Relevant project module is available,Pass text longer than max length,Returned text does not exceed configured length,Medium,Integration,Not Run
+BTC-292,Integration and Helper Modules,Input parser accepts zero,Relevant project module is available,Parse zero as whole number,Zero is returned,Medium,Integration,Not Run
+BTC-293,Integration and Helper Modules,Input parser rejects negative,Relevant project module is available,Parse negative value,Validation error is thrown,Medium,Integration,Not Run
+BTC-294,Integration and Helper Modules,Input parser rejects decimal,Relevant project module is available,Parse decimal value,Validation error is thrown,Medium,Integration,Not Run
+BTC-295,Integration and Helper Modules,Input parser rejects alphabetic string,Relevant project module is available,Parse alphabetic value,Validation error is thrown,Medium,Integration,Not Run
+BTC-296,Integration and Helper Modules,Configuration exposes app name,Relevant project module is available,Load app configuration,Configured app name matches project,Medium,Integration,Not Run
+BTC-297,Integration and Helper Modules,Configuration exposes storage key,Relevant project module is available,Load app configuration,Storage key is non-empty and consistent,Medium,Integration,Not Run
+BTC-298,Integration and Helper Modules,Configuration thresholds match requirements,Relevant project module is available,Load app configuration,Low maximum is 40 and Medium maximum is 70,Medium,Integration,Not Run
+BTC-299,Integration and Helper Modules,Integration with sample JSON,Relevant project module is available,Load sample-stops.json through the app's data loader,Each sample record is parsed and displayed,Medium,Integration,Not Run
+BTC-300,Integration and Helper Modules,Integration modules do not duplicate existing behavior,Relevant project module is available,Review current script.js and new helper modules,No conflicting duplicate declarations or double event handlers are introduced,Medium,Integration,Not Run
