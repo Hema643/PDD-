@@ -1,0 +1,34 @@
+
+name: HTML Local Asset Reference Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  asset-check:
+    name: Check local CSS and JS references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify CSS and JavaScript references
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          html = Path("index.html").read_text(
+              encoding="utf-8"
+          )
+
+          if "style.css" not in html:
+              raise SystemExit("style.css reference missing")
+
+          if "script.js" not in html:
+              raise SystemExit("script.js reference missing")
+
+          print("CSS and JavaScript references found")
+          PY
