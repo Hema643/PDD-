@@ -1,0 +1,49 @@
+
+name: Markdown Link Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  md-links:
+    name: Check Markdown link syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Markdown links
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          bad = []
+
+          for p in Path(".").rglob("*.md"):
+              if any(x in p.parts for x in
+                     (".git", "target", "node_modules")):
+                  continue
+
+              content = p.read_text(
+                  encoding="utf-8", errors="replace"
+              )
+
+              for n, line in enumerate(content.splitlines(), 1):
+                  if re.search(r'\[[^\]]+\]\(\s*\)', line):
+                      bad.append(f"{p}:{n}: empty link")
+
+          if bad:
+              print("\n".join(bad))
+              raise SystemExit(1)
+
+          print("No empty Markdown links found")
+          PY
