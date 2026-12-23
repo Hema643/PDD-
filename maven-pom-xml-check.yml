@@ -1,0 +1,32 @@
+
+name: Maven POM XML Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pom-xml:
+    name: Validate Maven project descriptors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Maven POM files
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          paths = list(Path(".").rglob("pom.xml"))
+
+          if not paths:
+              raise SystemExit("No Maven pom.xml files found")
+
+          for path in paths:
+              ET.parse(path)
+              print(f"Valid Maven POM: {path}")
+          PY
