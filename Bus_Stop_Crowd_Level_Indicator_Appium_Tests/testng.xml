@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Bus Stop Crowd Level Indicator - Appium Suite" verbose="1" parallel="false">
+  <listeners>
+    <listener class-name="com.buscrowd.listeners.FailureScreenshotListener"/>
+  </listeners>
+  <test name="Android Chrome Web Tests">
+    <classes>
+      <class name="com.buscrowd.tests.DashboardAndCrowdTest"/>
+      <class name="com.buscrowd.tests.RouteFinderTest"/>
+      <class name="com.buscrowd.tests.AdminControlTest"/>
+      <class name="com.buscrowd.tests.MobileResponsivenessTest"/>
+    </classes>
+  </test>
+</suite>
