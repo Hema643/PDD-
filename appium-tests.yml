@@ -1,0 +1,71 @@
+
+name: Appium Android Automation Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appium-tests:
+    name: Android Chrome Appium Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Appium
+        run: |
+          npm install -g appium@2
+          appium driver install uiautomator2
+
+      - name: Run Android emulator and Appium tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            adb wait-for-device
+
+            python3 -m http.server 5500 \
+              --bind 0.0.0.0 > website.log 2>&1 &
+
+            appium --allow-insecure=chromedriver_autodownload \
+              > appium.log 2>&1 &
+
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:4723/status; then
+                break
+              fi
+              sleep 2
+            done
+
+            cd appium-tests
+            mvn clean test
+
+      - name: Upload Appium reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-test-reports
+          path: |
+            appium-tests/target/surefire-reports/
+            appium-tests/test-output/
+          if-no-files-found: ignore
