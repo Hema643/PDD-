@@ -1,0 +1,31 @@
+
+name: Sensitive File Name Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sensitive-name:
+    name: Detect likely secret files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check sensitive file names
+        run: |
+          matches=$(find . -type f \
+            \( -name '.env' -o -name 'id_rsa' \
+            -o -name '*.pem' -o -name '*.p12' \) \
+            -not -path './.git/*' -print)
+
+          if [ -n "$matches" ]; then
+            echo "Potentially sensitive files found:"
+            echo "$matches"
+            exit 1
+          fi
+
+          echo "No common secret file names found"
