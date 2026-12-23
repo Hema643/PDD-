@@ -1,0 +1,49 @@
+
+name: Load Test - Bus Stop Crowd Level Indicator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  k6-load-test:
+    name: Bus Crowd Website Performance Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Start Bus Crowd website
+        run: |
+          test -s index.html
+          python3 -m http.server 5500 \
+            --bind 127.0.0.1 > website.log 2>&1 &
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5500/; then
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Execute k6 load test
+        run: |
+          test -s load-tests/bus-crowd-load.js
+          k6 run load-tests/bus-crowd-load.js
+
+      - name: Upload load test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bus-crowd-load-test-results
+          path: |
+            load-tests/results/
+            website.log
+          if-no-files-found: warn
