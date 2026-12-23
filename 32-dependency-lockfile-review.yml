@@ -1,0 +1,26 @@
+name: Review Dependency Lockfiles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lockfile-review:
+    name: Check lockfiles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check lockfiles
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          names=("package-lock.json","yarn.lock","pnpm-lock.yaml","pom.xml","gradle.lockfile")
+          found=[str(p) for p in Path(".").rglob("*") if p.is_file() and p.name in names and not any(x in p.parts for x in (".git","node_modules","target"))]
+          print("Dependency manifests/lockfiles:")
+          for x in found: print(x)
+          if not found: print("No recognized dependency manifest or lockfile found.")
+          PY

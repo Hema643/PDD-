@@ -1,0 +1,31 @@
+name: Review Unsafe JavaScript Evaluation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  unsafe-eval:
+    name: Review eval usage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review eval usage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files=[p for p in Path(".").rglob("*.js") if not any(x in p.parts for x in (".git","node_modules","target"))]
+          hits=[]
+          for p in files:
+              for n,line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(),1):
+                  if re.search(r'\beval\s*\(',line): hits.append(f"{p}:{n}: {line.strip()}")
+          if hits:
+              print("Review potentially unsafe eval usage:", *hits, sep="\n")
+              raise SystemExit(1)
+          print("No eval() calls found.")
+          PY

@@ -1,0 +1,20 @@
+name: Review Oversized Repository Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  large-files:
+    name: Check large files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check large files
+        run: |
+          find . -type f -not -path './.git/*' -size +5M -print
+          echo "Listed files larger than 5 MB for review."

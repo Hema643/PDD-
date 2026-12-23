@@ -1,0 +1,30 @@
+name: Validate Node Package Metadata
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  npm-metadata:
+    name: Validate package JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate package JSON
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          files=[p for p in Path(".").rglob("package.json") if not any(x in p.parts for x in (".git","node_modules"))]
+          if not files:
+              print("No package.json found; Node metadata check skipped.")
+          else:
+              for p in files:
+                  data=json.loads(p.read_text(encoding="utf-8"))
+                  if not isinstance(data,dict): raise SystemExit(f"Invalid package metadata: {p}")
+                  print(f"Valid package metadata: {p}")
+          PY

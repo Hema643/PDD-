@@ -1,0 +1,27 @@
+name: Validate Markdown File Readability
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  markdown-readability:
+    name: Check Markdown files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Markdown files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*.md") if ".git" not in p.parts]
+          if not files: raise SystemExit("No Markdown files found")
+          for p in files:
+              s=p.read_text(encoding="utf-8", errors="replace")
+              if not s.strip(): raise SystemExit(f"Empty Markdown file: {p}")
+              print(f"Reviewed {p} ({len(s.splitlines())} lines)")
+          PY

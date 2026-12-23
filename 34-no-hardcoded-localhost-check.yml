@@ -1,0 +1,31 @@
+name: Review Hardcoded Localhost References
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  localhost-review:
+    name: Review localhost references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review localhost references
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          hits=[]
+          for p in Path(".").rglob("*"):
+              if not p.is_file() or p.suffix.lower() not in (".js",".html",".java",".md",".yml",".yaml"): continue
+              if any(x in p.parts for x in (".git","node_modules","target")): continue
+              for n,line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(),1):
+                  if "localhost" in line.lower() or "127.0.0.1" in line:
+                      hits.append(f"{p}:{n}")
+          print("Local development URL references:")
+          for h in hits[:100]: print(h)
+          print(f"Total references: {len(hits)}")
+          PY

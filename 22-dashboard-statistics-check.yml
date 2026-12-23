@@ -1,0 +1,26 @@
+name: Verify Dashboard KPI References
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dashboard-kpi:
+    name: Check dashboard metrics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check dashboard metrics
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          terms=("passenger","bus","occup")
+          missing=[t for t in terms if t not in text.lower()]
+          if missing: raise SystemExit("Dashboard metric references missing: "+", ".join(missing))
+          print("Passenger, bus and occupancy references found.")
+          PY

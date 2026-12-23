@@ -1,0 +1,26 @@
+name: Review Selenium Browser Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  browser-config:
+    name: Review browser configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review browser configuration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*.java") if not any(x in p.parts for x in ("target",".git"))]
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files)
+          terms=("ChromeOptions","ChromeDriver","WebDriver")
+          found=[t for t in terms if t in text]
+          print("Browser automation references:", ", ".join(found) if found else "not found")
+          PY

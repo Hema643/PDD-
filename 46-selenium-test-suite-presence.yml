@@ -1,0 +1,27 @@
+name: Check Selenium Test Suite Structure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  selenium-suite:
+    name: Check Selenium suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Selenium suite
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          candidates=[Path("selenium-tests"),Path("selenium"),Path("tests/selenium")]
+          found=[p for p in candidates if p.exists()]
+          if not found:
+              print("Selenium test directory not found; suite structure check skipped.")
+          else:
+              for p in found: print("Selenium directory:",p)
+          PY

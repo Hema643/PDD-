@@ -1,0 +1,24 @@
+name: Verify LocalStorage Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  localstorage:
+    name: Check LocalStorage usage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check LocalStorage usage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          if "localStorage" not in text: raise SystemExit("LocalStorage usage not found")
+          print("LocalStorage references found.")
+          PY

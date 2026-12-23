@@ -1,0 +1,26 @@
+name: Check for Committed Build Output
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-output:
+    name: Review build artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review build artifacts
+        run: |
+          matches=$(find . -type d \( -name node_modules -o -name target -o -name build \) -not -path './.git/*' -print)
+          if [ -n "$matches" ]; then
+            echo "Build/dependency directories present in checkout:"
+            echo "$matches"
+            echo "Review whether generated directories should be ignored."
+          else
+            echo "No common generated build directories found."
+          fi

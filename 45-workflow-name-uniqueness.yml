@@ -1,0 +1,33 @@
+name: Check GitHub Workflow Name Uniqueness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  workflow-names:
+    name: Check workflow names
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check workflow names
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          names={}
+          for p in Path(".github/workflows").glob("*.y*ml"):
+              for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                  if line.startswith("name:"):
+                      name=line.split(":",1)[1].strip().strip("'\"")
+                      names.setdefault(name,[]).append(str(p))
+                      break
+          dups={k:v for k,v in names.items() if len(v)>1}
+          if dups:
+              for k,v in dups.items(): print(k, v)
+              raise SystemExit("Duplicate workflow names found")
+          print(f"Checked {len(names)} workflow names; all unique.")
+          PY

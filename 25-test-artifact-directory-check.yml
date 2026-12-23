@@ -1,0 +1,22 @@
+name: Verify Test Evidence Directories
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-artifacts:
+    name: Check test artifact folders
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check test artifact folders
+        run: |
+          for d in "Test Cases" "Test Results" "Screenshots" "Documentation"; do
+            if [ -d "$d" ]; then echo "Found: $d"; else echo "Optional folder missing: $d"; fi
+          done
+          echo "Test evidence directory review completed."

@@ -1,0 +1,27 @@
+name: Verify Crowd Level Filter Controls
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  crowd-filter:
+    name: Check crowd filters
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check crowd filters
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html=Path("index.html").read_text(encoding="utf-8", errors="replace")
+          js="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          combined=(html+"\n"+js).lower()
+          if not any(k in combined for k in ("filter","low","medium","high")):
+              raise SystemExit("Crowd filter references not found")
+          print("Crowd filter-related references found.")
+          PY

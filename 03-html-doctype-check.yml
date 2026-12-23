@@ -1,0 +1,20 @@
+name: Validate HTML Doctype Declaration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  doctype:
+    name: Check HTML doctype
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check HTML doctype
+        run: |
+          grep -Eiq '<!doctype html' index.html
+          echo "HTML doctype declaration found."

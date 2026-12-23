@@ -1,0 +1,26 @@
+name: Review Horizontal Overflow Rules
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  overflow-review:
+    name: Review overflow CSS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review overflow CSS
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*.css") if not any(x in p.parts for x in (".git","node_modules","target"))]
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files)
+          if not files: raise SystemExit("No CSS files found")
+          print("CSS files scanned:", len(files))
+          print("Review overflow-x declarations:", text.count("overflow-x"))
+          PY

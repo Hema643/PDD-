@@ -1,0 +1,26 @@
+name: Inventory Website Deployment Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-config:
+    name: Inventory deployment files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Inventory deployment files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          patterns=("vercel.json","netlify.toml","render.yaml","_config.yml","CNAME")
+          found=[str(p) for p in Path(".").rglob("*") if p.is_file() and p.name in patterns and ".git" not in p.parts]
+          print("Deployment configuration files:")
+          for p in found: print(p)
+          if not found: print("No recognized deployment configuration found.")
+          PY

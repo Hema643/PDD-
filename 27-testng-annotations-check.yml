@@ -1,0 +1,30 @@
+name: Verify TestNG Test Annotations
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testng-annotations:
+    name: Check TestNG annotations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check TestNG annotations
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=list(Path(".").rglob("*.java"))
+          files=[p for p in files if not any(x in p.parts for x in ("target",".git"))]
+          if not files:
+              print("No Java sources found; TestNG annotation check skipped.")
+          else:
+              text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files)
+              if "@Test" not in text:
+                  raise SystemExit("No TestNG @Test annotation found in Java sources")
+              print("TestNG @Test annotation found.")
+          PY

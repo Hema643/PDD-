@@ -1,0 +1,24 @@
+name: Review Automation Screenshot Artifacts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    name: Check screenshot artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check screenshot artifacts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in (".png",".jpg",".jpeg",".webp") and ".git" not in p.parts]
+          print(f"Image evidence files found: {len(files)}")
+          for p in files[:100]: print(p)
+          PY

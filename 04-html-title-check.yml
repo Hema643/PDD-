@@ -1,0 +1,20 @@
+name: Verify Website Page Title
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  html-title:
+    name: Check page title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check page title
+        run: |
+          grep -Eiq '<title>[^<]+</title>' index.html
+          echo "A non-empty page title was found."

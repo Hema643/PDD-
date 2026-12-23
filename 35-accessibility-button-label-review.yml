@@ -1,0 +1,34 @@
+name: Review Button Accessibility Labels
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  button-a11y:
+    name: Check button labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check button labels
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("index.html").read_text(encoding="utf-8", errors="replace")
+          buttons=re.findall(r'<button\b[^>]*>.*?</button>',s,re.I|re.S)
+          bad=[]
+          for b in buttons:
+              opening=b.split(">")[0]
+              content=re.sub(r'<[^>]+>',' ',b[b.find(">")+1:b.rfind("</button>")]).strip()
+              if not content and "aria-label" not in opening.lower() and "title=" not in opening.lower():
+                  bad.append(opening[:120])
+          if bad:
+              print("Review buttons without text or accessible label:",*bad,sep="\n")
+              raise SystemExit(1)
+          print(f"Reviewed {len(buttons)} buttons.")
+          PY

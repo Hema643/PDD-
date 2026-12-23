@@ -1,0 +1,30 @@
+name: Check Load Testing Assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  load-suite:
+    name: Check load testing files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check load testing files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          candidates=[Path("load-tests"),Path("load-testing"),Path("performance-tests")]
+          found=[p for p in candidates if p.exists()]
+          if not found:
+              print("No known load test folder found; check skipped.")
+          else:
+              for p in found:
+                  print("Load test folder:",p)
+                  for f in p.rglob("*"):
+                      if f.is_file(): print(" ",f)
+          PY

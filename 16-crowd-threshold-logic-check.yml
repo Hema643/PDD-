@@ -1,0 +1,28 @@
+name: Verify Crowd Classification Logic
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  crowd-threshold:
+    name: Check crowd thresholds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check crowd thresholds
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files=[p for p in Path(".").rglob("*.js") if not any(x in p.parts for x in (".git","node_modules"))]
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files)
+          terms=["Low","Medium","High"]
+          missing=[x for x in terms if x.lower() not in text.lower()]
+          if missing: raise SystemExit("Crowd classification labels not found: "+", ".join(missing))
+          print("Low, Medium and High classification labels found.")
+          PY

@@ -1,0 +1,33 @@
+name: Detect Duplicate HTML Element IDs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  duplicate-id:
+    name: Check duplicate IDs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check duplicate IDs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from collections import Counter
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.ids=[]
+              def handle_starttag(self, tag, attrs):
+                  for k,v in attrs:
+                      if k=="id" and v: self.ids.append(v)
+          p=P(); p.feed(Path("index.html").read_text(encoding="utf-8", errors="replace"))
+          dups=[k for k,v in Counter(p.ids).items() if v>1]
+          if dups: raise SystemExit("Duplicate IDs: "+", ".join(dups))
+          print(f"Checked {len(p.ids)} HTML IDs; no duplicates.")
+          PY

@@ -1,0 +1,26 @@
+name: Review Failure Screenshot Hooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  failure-screenshots:
+    name: Review screenshot hooks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review screenshot hooks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=list(Path(".").rglob("*.java"))
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files if not any(x in p.parts for x in ("target",".git")))
+          terms=("TakesScreenshot","getScreenshotAs","screenshot")
+          hits=[t for t in terms if t.lower() in text.lower()]
+          print("Screenshot-related references:", ", ".join(hits) if hits else "not found")
+          PY

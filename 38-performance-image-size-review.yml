@@ -1,0 +1,20 @@
+name: Review Large Image Assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  large-images:
+    name: Check large image assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check large image assets
+        run: |
+          find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -size +2M -not -path './.git/*' -print
+          echo "Listed image assets larger than 2 MB."

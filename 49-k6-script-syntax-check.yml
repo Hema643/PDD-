@@ -1,0 +1,25 @@
+name: Validate k6 Load Test Script Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  k6-check:
+    name: Check k6 scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check k6 scripts
+        run: |
+          files=$(find . -type f -name '*.js' -not -path '*/node_modules/*' -not -path '*/.git/*' | grep -E 'load|k6|performance' || true)
+          if [ -z "$files" ]; then
+            echo "No named k6/load test JavaScript scripts found; check skipped."
+          else
+            echo "$files"
+            echo "Install k6 and run the scripts locally or in a dedicated load-test workflow."
+          fi

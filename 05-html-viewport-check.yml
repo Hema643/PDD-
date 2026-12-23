@@ -1,0 +1,20 @@
+name: Verify Mobile Viewport Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  viewport:
+    name: Check mobile viewport
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check mobile viewport
+        run: |
+          grep -Eiq 'name=["'"'"']viewport["'"'"']' index.html
+          echo "Viewport meta tag found."

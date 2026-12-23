@@ -1,0 +1,27 @@
+name: Check Appium Android Test Suite Structure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appium-suite:
+    name: Check Appium suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Appium suite
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          candidates=[Path("appium-tests"),Path("appium"),Path("tests/appium")]
+          found=[p for p in candidates if p.exists()]
+          if not found:
+              print("Appium test directory not found; suite structure check skipped.")
+          else:
+              for p in found: print("Appium directory:",p)
+          PY

@@ -1,0 +1,25 @@
+name: Verify Crowd Prediction Module
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  prediction-check:
+    name: Check prediction module
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check prediction module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          if not any(k in text.lower() for k in ("predict","prediction","forecast")):
+              raise SystemExit("Prediction logic not found")
+          print("Prediction-related logic found.")
+          PY

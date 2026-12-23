@@ -1,0 +1,20 @@
+name: Review Dashboard Heading Structure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  heading-check:
+    name: Check page headings
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check page headings
+        run: |
+          grep -Eiq '<h1([ >])' index.html
+          echo "Main heading found."

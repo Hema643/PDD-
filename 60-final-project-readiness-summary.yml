@@ -1,0 +1,31 @@
+name: Generate Bus Crowd Project Readiness Summary
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  readiness-summary:
+    name: Summarize project readiness
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Summarize project readiness
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          checks={
+          "index.html":Path("index.html").is_file(),
+          "style.css":Path("style.css").is_file(),
+          "script.js":Path("script.js").is_file(),
+          "README.md":Path("README.md").is_file(),
+          ".github/workflows":Path(".github/workflows").is_dir(),
+          }
+          for item,ok in checks.items():
+              print(f"{'FOUND' if ok else 'MISSING'}: {item}")
+          print("Readiness inventory complete. This is an inventory, not a claim that functional tests passed.")
+          PY

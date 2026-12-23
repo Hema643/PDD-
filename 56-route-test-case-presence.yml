@@ -1,0 +1,25 @@
+name: Review Route Search Test Coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  route-tests:
+    name: Review route tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review route tests
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in (".java",".js",".md")]
+          text="\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in files if not any(x in p.parts for x in (".git","target","node_modules")))
+          if "route" in text.lower(): print("Route-related test or documentation references found.")
+          else: raise SystemExit("No route-related references found.")
+          PY

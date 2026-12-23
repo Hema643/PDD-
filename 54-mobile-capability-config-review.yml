@@ -1,0 +1,26 @@
+name: Review Appium Android Capabilities Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android-capabilities:
+    name: Review Android capabilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review Android capabilities
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in (".java",".json",".properties",".yml",".yaml") and not any(x in p.parts for x in (".git","target","node_modules"))]
+          text="\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in files)
+          terms=("platformName","Android","automationName","UiAutomator2")
+          found=[t for t in terms if t.lower() in text.lower()]
+          print("Android capability references found:", ", ".join(found) if found else "none")
+          PY

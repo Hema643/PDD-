@@ -1,0 +1,28 @@
+name: Review TestNG Report Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testng-report:
+    name: Review TestNG reporting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review TestNG reporting
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          poms=list(Path(".").rglob("pom.xml"))
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in poms)
+          if not poms:
+              print("No Maven POM found; TestNG report configuration review skipped.")
+          else:
+              print("TestNG dependency:", "found" if "testng" in text.lower() else "not found")
+              print("Surefire plugin:", "found" if "maven-surefire-plugin" in text else "not explicitly configured")
+          PY

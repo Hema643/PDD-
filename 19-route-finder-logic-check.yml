@@ -1,0 +1,25 @@
+name: Verify Route Finder Implementation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  route-logic:
+    name: Check route finder
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check route finder
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          if not any(k in text.lower() for k in ("route","destination","source")):
+              raise SystemExit("Route finder terms not found in JavaScript")
+          print("Route finder-related logic found.")
+          PY

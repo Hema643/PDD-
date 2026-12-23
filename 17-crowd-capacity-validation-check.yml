@@ -1,0 +1,26 @@
+name: Review Passenger Capacity Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  capacity-validation:
+    name: Check capacity validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check capacity validation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          keywords=["capacity","passenger"]
+          if not all(k in text.lower() for k in keywords):
+              raise SystemExit("Passenger/capacity validation logic could not be located")
+          print("Passenger and capacity logic references found; review runtime behavior in tests.")
+          PY

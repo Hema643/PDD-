@@ -1,0 +1,26 @@
+name: Review Semantic HTML Landmarks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  landmarks:
+    name: Check semantic landmarks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check semantic landmarks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("index.html").read_text(encoding="utf-8", errors="replace").lower()
+          landmarks=("main","nav","header")
+          present=[x for x in landmarks if f"<{x}" in s]
+          print("Semantic landmarks found:", ", ".join(present) if present else "none")
+          if "main" not in present: raise SystemExit("A main landmark was not found")
+          PY

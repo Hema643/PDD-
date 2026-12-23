@@ -1,0 +1,20 @@
+name: Verify HTML Language Attribute
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  html-language:
+    name: Check document language
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check document language
+        run: |
+          grep -Eiq '<html[^>]+lang=["'"'"'][a-zA-Z-]+' index.html
+          echo "HTML language attribute found."

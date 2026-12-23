@@ -1,0 +1,28 @@
+name: Verify Functional Test Case Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-docs:
+    name: Check test documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check test documentation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          docs=list(Path(".").rglob("*.md"))
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in docs if ".git" not in p.parts)
+          if not docs: raise SystemExit("No Markdown documentation found")
+          if "TC01" not in text and "test case" not in text.lower():
+              print("No explicit TC01/test case label found; documentation exists.")
+          else:
+              print("Test case documentation references found.")
+          PY

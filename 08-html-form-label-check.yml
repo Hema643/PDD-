@@ -1,0 +1,34 @@
+name: Review Admin Form Accessibility Labels
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  form-labels:
+    name: Check form labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check form labels
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("index.html")
+          s=p.read_text(encoding="utf-8", errors="replace")
+          inputs=re.findall(r'<input\b[^>]*>', s, re.I)
+          unlabelled=[]
+          for tag in inputs:
+              if re.search(r'\btype\s*=\s*["\']hidden', tag, re.I): continue
+              if not (re.search(r'\bid\s*=', tag, re.I) or re.search(r'\baria-label\s*=', tag, re.I)):
+                  unlabelled.append(tag[:100])
+          if unlabelled:
+              print("Review input elements without id/aria-label:", *unlabelled, sep="\n")
+              raise SystemExit(1)
+          print(f"Reviewed {len(inputs)} input elements.")
+          PY

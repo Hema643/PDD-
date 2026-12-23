@@ -1,0 +1,24 @@
+name: Review JavaScript Bundle Size
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  js-size:
+    name: Review JavaScript size
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review JavaScript size
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=[p for p in Path(".").rglob("*.js") if not any(x in p.parts for x in (".git","node_modules","target"))]
+          if not files: raise SystemExit("No JavaScript files found")
+          for p in files: print(f"{p}: {p.stat().st_size} bytes")
+          PY

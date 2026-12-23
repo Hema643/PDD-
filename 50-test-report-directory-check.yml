@@ -1,0 +1,25 @@
+name: Verify Test Report Output Locations
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  report-paths:
+    name: Check report folders
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check report folders
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ("reports","test-results","Test Results","allure-results","target/surefire-reports"):
+              p=Path(name)
+              print(f"{name}: {'present' if p.exists() else 'not present'}")
+          print("Report path inventory completed.")
+          PY

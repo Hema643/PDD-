@@ -1,0 +1,23 @@
+name: Validate All JavaScript Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  js-all:
+    name: Check JavaScript files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript files
+        run: |
+          find . -type f -name '*.js' -not -path '*/node_modules/*' -not -path '*/.git/*' -print0 | xargs -0 -r -n1 node --check

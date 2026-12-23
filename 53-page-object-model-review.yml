@@ -1,0 +1,24 @@
+name: Review Selenium Page Object Model Structure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pom-review:
+    name: Review POM structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review POM structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          roots=[Path("selenium-tests/src/main/java"),Path("selenium-tests/src/test/java"),Path("selenium-tests")]
+          found=[p for p in roots if p.exists()]
+          print("Candidate Selenium source roots:", ", ".join(map(str,found)) if found else "none")
+          PY

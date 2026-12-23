@@ -1,0 +1,29 @@
+name: Verify Appium Java Client Dependency
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appium-dependency:
+    name: Check Appium dependency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Appium dependency
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          poms=list(Path(".").rglob("pom.xml"))
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in poms)
+          if not poms:
+              print("No Maven POM found; Appium dependency check skipped.")
+          elif "java-client" in text or "appium" in text.lower():
+              print("Appium dependency reference found.")
+          else:
+              raise SystemExit("Appium dependency reference not found in Maven POM files")
+          PY

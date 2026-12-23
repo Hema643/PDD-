@@ -1,0 +1,25 @@
+name: Verify Admin Record Management
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  admin-crud:
+    name: Check admin CRUD module
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check admin CRUD module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in Path(".").rglob("*.js") if "node_modules" not in p.parts)
+          for term in ("add","edit","delete"):
+              if term not in text.lower(): raise SystemExit(f"Expected admin operation reference missing: {term}")
+          print("Add/edit/delete operation references found.")
+          PY

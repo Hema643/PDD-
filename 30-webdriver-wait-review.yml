@@ -1,0 +1,29 @@
+name: Review Explicit WebDriver Wait Usage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  explicit-waits:
+    name: Check explicit waits
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check explicit waits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=list(Path(".").rglob("*.java"))
+          text="\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files if not any(x in p.parts for x in ("target",".git")))
+          if not files:
+              print("No Java source files found; explicit wait review skipped.")
+          elif "WebDriverWait" in text:
+              print("WebDriverWait reference found.")
+          else:
+              raise SystemExit("No WebDriverWait reference found in Java sources")
+          PY

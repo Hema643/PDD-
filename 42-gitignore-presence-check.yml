@@ -1,0 +1,25 @@
+name: Verify Git Ignore Configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  gitignore:
+    name: Check gitignore
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check gitignore
+        run: |
+          if [ -f .gitignore ]; then
+            echo ".gitignore exists"
+            sed -n '1,160p' .gitignore
+          else
+            echo "No root .gitignore file found"
+            exit 1
+          fi

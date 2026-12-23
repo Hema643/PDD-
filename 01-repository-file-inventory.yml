@@ -1,0 +1,20 @@
+name: Generate Project File Inventory
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  file-inventory:
+    name: List project files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: List project files
+        run: |
+          find . -type f -not -path './.git/*' | sort | head -300
+          echo "File inventory completed."

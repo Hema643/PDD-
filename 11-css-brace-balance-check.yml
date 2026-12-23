@@ -1,0 +1,28 @@
+name: Validate CSS Block Braces
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  css-braces:
+    name: Check CSS braces
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check CSS braces
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=list(Path(".").rglob("*.css"))
+          files=[p for p in files if not any(x in p.parts for x in (".git","node_modules","target"))]
+          if not files: raise SystemExit("No CSS files found")
+          for p in files:
+              s=p.read_text(encoding="utf-8", errors="replace")
+              if s.count("{") != s.count("}"): raise SystemExit(f"Unbalanced braces: {p}")
+          print(f"Checked {len(files)} CSS files.")
+          PY
