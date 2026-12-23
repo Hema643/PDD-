@@ -1,0 +1,10 @@
+{
+  "name": "bus-stop-crowd-level-indicator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Academic demonstration web application for estimated bus stop crowd levels",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js"
+  }
+}

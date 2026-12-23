@@ -1,0 +1,74 @@
+[
+  {
+    "id": "TC01",
+    "title": "Website load",
+    "type": "manual",
+    "expected": "Dashboard loads"
+  },
+  {
+    "id": "TC02",
+    "title": "Register stop",
+    "type": "manual",
+    "expected": "Valid stop is added"
+  },
+  {
+    "id": "TC03",
+    "title": "Update passengers",
+    "type": "manual",
+    "expected": "Occupancy is refreshed"
+  },
+  {
+    "id": "TC04",
+    "title": "30 percent occupancy",
+    "type": "automated",
+    "expected": "Low"
+  },
+  {
+    "id": "TC05",
+    "title": "70 percent occupancy",
+    "type": "automated",
+    "expected": "Medium"
+  },
+  {
+    "id": "TC06",
+    "title": "93.75 percent occupancy",
+    "type": "automated",
+    "expected": "High"
+  },
+  {
+    "id": "TC07",
+    "title": "Valid route",
+    "type": "automated",
+    "expected": "Route returned"
+  },
+  {
+    "id": "TC08",
+    "title": "Invalid route",
+    "type": "automated",
+    "expected": "No route returned"
+  },
+  {
+    "id": "TC09",
+    "title": "Dashboard update",
+    "type": "manual",
+    "expected": "Summary reflects record change"
+  },
+  {
+    "id": "TC10",
+    "title": "LocalStorage persistence",
+    "type": "manual",
+    "expected": "Record remains after reload"
+  },
+  {
+    "id": "TC11",
+    "title": "Capacity validation",
+    "type": "automated",
+    "expected": "Invalid record rejected"
+  },
+  {
+    "id": "TC12",
+    "title": "Crowd filters",
+    "type": "manual",
+    "expected": "Only selected crowd category shown"
+  }
+]

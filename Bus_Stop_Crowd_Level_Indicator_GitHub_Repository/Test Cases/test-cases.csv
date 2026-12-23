@@ -1,0 +1,13 @@
+Test ID,Test Name,Type,Expected Result
+TC01,Website load,Manual,Dashboard loads
+TC02,Register stop,Manual,Valid stop is added
+TC03,Update passengers,Manual,Occupancy is refreshed
+TC04,30 percent occupancy,Automated,Low
+TC05,70 percent occupancy,Automated,Medium
+TC06,93.75 percent occupancy,Automated,High
+TC07,Valid route,Automated,Route returned
+TC08,Invalid route,Automated,No route returned
+TC09,Dashboard update,Manual,Summary reflects record change
+TC10,LocalStorage persistence,Manual,Record remains after reload
+TC11,Capacity validation,Automated,Invalid record rejected
+TC12,Crowd filters,Manual,Only selected crowd category shown

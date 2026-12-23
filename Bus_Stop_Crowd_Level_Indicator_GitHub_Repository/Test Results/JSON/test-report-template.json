@@ -1,0 +1,67 @@
+{
+  "project": "Bus Stop Crowd Level Indicator",
+  "execution_status": "Not Run",
+  "note": "Populate this report only after executing the tests.",
+  "tests": [
+    {
+      "id": "TC01",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC02",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC03",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC04",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC05",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC06",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC07",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC08",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC09",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC10",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC11",
+      "status": "Not Run",
+      "actual_result": null
+    },
+    {
+      "id": "TC12",
+      "status": "Not Run",
+      "actual_result": null
+    }
+  ]
+}

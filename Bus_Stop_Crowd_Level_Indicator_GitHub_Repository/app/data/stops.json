@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tambaram",
+    "name": "Tambaram",
+    "passengers": 72,
+    "capacity": 100,
+    "area": "South"
+  },
+  {
+    "id": "central",
+    "name": "Chennai Central",
+    "passengers": 86,
+    "capacity": 100,
+    "area": "Central"
+  },
+  {
+    "id": "guindy",
+    "name": "Guindy",
+    "passengers": 38,
+    "capacity": 80,
+    "area": "South"
+  },
+  {
+    "id": "velachery",
+    "name": "Velachery",
+    "passengers": 42,
+    "capacity": 90,
+    "area": "South"
+  },
+  {
+    "id": "tnagar",
+    "name": "T. Nagar",
+    "passengers": 64,
+    "capacity": 80,
+    "area": "Central"
+  },
+  {
+    "id": "porur",
+    "name": "Porur",
+    "passengers": 24,
+    "capacity": 70,
+    "area": "West"
+  }
+]

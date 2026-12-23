@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstration dashboard for monitoring estimated bus stop crowd levels.">
+  <title>Bus Stop Crowd Level Indicator</title>
+  <link rel="stylesheet" href="app/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">BC</span><div><strong>Bus Crowd Intelligence</strong><small>Bus Stop Crowd Level Indicator</small></div></div>
+    <span class="demo-tag">SIMULATED DEMO DATA</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-heading">WORKSPACE</p>
+      <button class="nav-link active" data-view="dashboard">▦ Dashboard</button>
+      <button class="nav-link" data-view="crowd">◉ Crowd Monitoring</button>
+      <button class="nav-link" data-view="routes">⇄ Route Finder</button>
+      <button class="nav-link" data-view="prediction">⌁ Crowd Prediction</button>
+      <button class="nav-link" data-view="admin">⚙ Admin Control</button>
+      <p class="sidebar-note">Passenger crowd estimates are sample values stored in this browser.</p>
+    </aside>
+    <main class="content">
+      <section id="dashboard" class="view">
+        <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Transport dashboard</h1><p>Understand estimated passenger activity across monitored stops.</p></div></div>
+        <div id="kpis" class="kpi-grid"></div>
+        <div class="panel"><div class="panel-head"><h2>Passenger traffic by stop</h2><span class="muted">Sample passenger counts</span></div><div id="traffic-chart" class="bar-chart"></div></div>
+        <div class="panel"><h2>Busiest stops</h2><div id="busy-stops"></div></div>
+      </section>
+      <section id="crowd" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">MONITORING</p><h1>Crowd monitoring</h1><p>Occupancy is calculated as passengers divided by capacity.</p></div>
+          <label class="filter-label">Filter <select id="crowd-filter"><option value="All">All levels</option><option>Low</option><option>Medium</option><option>High</option></select></label></div>
+        <div id="crowd-table" class="panel"></div>
+      </section>
+      <section id="routes" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">JOURNEY PLANNING</p><h1>Route finder</h1><p>Find demonstration route options between supported stops.</p></div></div>
+        <div class="panel route-form"><label>From<select id="route-from"></select></label><label>To<select id="route-to"></select></label><button id="find-route" class="primary">Find routes</button></div>
+        <div id="route-results"></div>
+      </section>
+      <section id="prediction" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">FORECAST</p><h1>Crowd prediction</h1><p>Illustrative estimates based on bundled sample patterns, not live forecasts.</p></div></div>
+        <div id="prediction-cards" class="kpi-grid"></div>
+        <div class="notice">Predictions are demonstration outputs. They are not trained on a verified operational dataset.</div>
+      </section>
+      <section id="admin" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">MANAGEMENT</p><h1>Admin control</h1><p>Add or update demonstration stop records.</p></div></div>
+        <form id="stop-form" class="panel admin-form">
+          <input type="hidden" id="edit-id">
+          <label>Stop name<input id="stop-name" required maxlength="70" placeholder="e.g. Central Bus Stand"></label>
+          <label>Passengers<input id="passengers" required type="number" min="0" step="1" value="20"></label>
+          <label>Capacity<input id="capacity" required type="number" min="1" step="1" value="60"></label>
+          <div class="form-actions"><button class="primary" type="submit">Save stop</button><button type="reset" id="cancel-edit" class="secondary">Clear</button></div>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+        <div id="admin-table" class="panel"></div>
+      </section>
+    </main>
+  </div>
+  <footer>Bus Stop Crowd Level Indicator · Academic demonstration project · Not a live transport service</footer>
+  <script type="module" src="app/js/main.js"></script>
+</body>
+</html>
