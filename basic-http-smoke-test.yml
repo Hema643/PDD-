@@ -1,0 +1,33 @@
+
+name: Website HTTP Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  http-smoke:
+    name: Check local website responds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start local website server
+        run: |
+          python3 -m http.server 5500 \
+            --bind 127.0.0.1 > website.log 2>&1 &
+
+          for i in $(seq 1 20); do
+            if curl -fsS \
+              http://127.0.0.1:5500/index.html \
+              -o /tmp/index.html; then
+              break
+            fi
+            sleep 1
+          done
+
+          test -s /tmp/index.html
+          grep -qi '<html' /tmp/index.html
