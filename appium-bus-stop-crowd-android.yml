@@ -1,0 +1,66 @@
+
+name: Appium - Bus Stop Crowd Level Indicator Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appium-android:
+    name: Appium Android Mobile Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Appium
+        run: |
+          npm install --global appium
+          appium driver install uiautomator2
+
+      - name: Start Appium server
+        run: |
+          appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4723/status; then
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Run Android emulator tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            cd appium-tests
+            mvn --batch-mode clean test
+
+      - name: Upload Appium reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-test-reports
+          path: |
+            appium-tests/target/surefire-reports/
+            appium-tests/screenshots/
+            appium.log
+          if-no-files-found: warn
